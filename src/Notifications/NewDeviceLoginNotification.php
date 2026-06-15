@@ -67,6 +67,6 @@ final class NewDeviceLoginNotification extends Notification
             ->line('Device: '.$device->detectDevice($ua))
             ->line('IP address: '.$this->ip)
             ->line('If this was not you, please change your password immediately.')
-            ->action('Review activity', url('/'.trim(config('account.panel.path', 'account'), '/').'/activity-page'));
+            ->action('Review activity', url('/'.trim(config('account.panel.path', 'account'), '/').'/activity'));
     }
 }

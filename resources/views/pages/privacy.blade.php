@@ -10,8 +10,8 @@
 <div class="space-y-6">
     {{-- Privacy Hero --}}
     <x-account::page-header
-        :title="$pageTitle ?? 'Privacy'"
-        :subtitle="$pageDescription ?? 'Control your data and account lifecycle.'"
+        :title="$pageTitle ?? __('account.pages.privacy.title')"
+        :subtitle="$pageDescription ?? __('account.pages.privacy.description')"
         color="emerald"
     >
         <x-slot:icon>
@@ -20,16 +20,16 @@
         <x-slot:badges>
             <x-account::badge :class="$exportEnabled ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400'">
                 <x-account::icon name="download" class="mr-1 h-3 w-3" />
-                Export {{ $exportEnabled ? 'enabled' : 'disabled' }}
+                {{ $exportEnabled ? __('account.privacy.export_enabled') : __('account.privacy.export_disabled') }}
             </x-account::badge>
             <x-account::badge :class="$deletionEnabled ? 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400' : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400'">
                 <x-account::icon name="trash" class="mr-1 h-3 w-3" />
-                Deletion {{ $deletionEnabled ? 'enabled' : 'disabled' }}
+                {{ $deletionEnabled ? __('account.privacy.deletion_enabled') : __('account.privacy.deletion_disabled') }}
             </x-account::badge>
             @if ($hasCompleted)
                 <x-account::badge class="bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
                     <x-account::icon name="download" class="mr-1 h-3 w-3" />
-                    {{ count($exports) }} {{ count($exports) === 1 ? 'export' : 'exports' }}
+                    {{ count($exports) }} {{ count($exports) === 1 ? __('account.privacy.export') : __('account.privacy.exports') }}
                 </x-account::badge>
             @endif
         </x-slot:badges>
@@ -40,14 +40,14 @@
         <x-account::account-card>
             <div class="p-4 sm:p-6">
                 <div class="flex items-center justify-between">
-                    <x-account::section-header title="Data export" :description="$export['note'] ?? ''" />
+                    <x-account::section-header title="{{ __('account.privacy.data_export_section') }}" :description="$export['note'] ?? ''" />
                     <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-900/20">
                         <x-account::icon name="download" class="h-5 w-5 text-blue-500" />
                     </div>
                 </div>
 
                 <div class="mt-4 space-y-3">
-                    <div class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">Available formats</div>
+                    <div class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('account.privacy.available_formats') }}</div>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($export['formats'] ?? [] as $format)
                             <x-account::badge class="bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
@@ -69,7 +69,7 @@
     @if ($exportEnabled && count($exports) > 0)
         <x-account::account-card>
             <div class="p-4 sm:p-6">
-                <x-account::section-header title="Export history" :description="'Your recent ' . count($exports) . ' data ' . (count($exports) === 1 ? 'export' : 'exports')" />
+                <x-account::section-header title="{{ __('account.privacy.export_history') }}" :description="__('account.privacy.export_history_desc', ['count' => count($exports)])" />
 
                 <div class="mt-4 space-y-2">
                     @foreach ($exports as $item)
@@ -109,7 +109,7 @@
                                     class="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-blue-600 transition hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/30"
                                 >
                                     <x-account::icon name="download" class="h-3.5 w-3.5" />
-                                    Download
+                                    {{ __('account.privacy.download') }}
                                 </button>
                             @endif
                         </div>
@@ -125,9 +125,9 @@
             <div class="flex items-start gap-3">
                 <x-account::icon name="alert-circle" class="mt-0.5 h-5 w-5 shrink-0 text-rose-500" />
                 <div>
-                    <p class="text-sm font-medium text-rose-800 dark:text-rose-300">Danger zone</p>
+                    <p class="text-sm font-medium text-rose-800 dark:text-rose-300">{{ __('account.privacy.danger_zone') }}</p>
                     <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                        Deleting your account is irreversible. All your data will be permanently removed.
+                        {{ __('account.privacy.danger_zone_desc') }}
                     </p>
                 </div>
             </div>

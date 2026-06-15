@@ -9,6 +9,8 @@ use YezzMedia\Account\Support\SupportManager;
 
 final class SupportPage extends AccountPage
 {
+    protected static ?string $slug = 'support';
+
     protected string $view = 'account::pages.support';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Account';
@@ -21,12 +23,12 @@ final class SupportPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Support';
+        return $this->translate('account.pages.support.title', 'Help & Support');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Helpful resources and support options.';
+        return $this->translate('account.pages.support.description', 'Helpful resources and support options.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

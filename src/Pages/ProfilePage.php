@@ -20,6 +20,8 @@ use YezzMedia\Account\Support\ProfileManager;
 
 final class ProfilePage extends AccountPage
 {
+    protected static ?string $slug = 'profile';
+
     protected string $view = 'account::pages.profile';
 
     protected static \UnitEnum|string|null $navigationGroup = 'General';
@@ -186,12 +188,12 @@ final class ProfilePage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Profile';
+        return $this->translate('account.pages.profile.title', 'Profile');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Update your personal information.';
+        return $this->translate('account.pages.profile.description', 'Update your personal information.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

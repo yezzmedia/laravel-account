@@ -15,8 +15,8 @@
 <div class="space-y-6">
     {{-- Notifications Hero --}}
     <x-account::page-header
-        :title="$pageTitle ?? 'Notifications'"
-        :subtitle="$pageDescription ?? 'Control how and when you are notified.'"
+        :title="$pageTitle ?? __('account.pages.notifications.title')"
+        :subtitle="$pageDescription ?? __('account.pages.notifications.description')"
         color="purple"
     >
         <x-slot:icon>
@@ -25,12 +25,12 @@
         <x-slot:badges>
             <x-account::badge class="bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400">
                 <x-account::icon name="bell" class="mr-1 h-3 w-3" />
-                {{ $totalActive }}/{{ $totalAll }} active
+                {{ $totalActive }}/{{ $totalAll }} {{ __('account.notifications.active') }}
             </x-account::badge>
             @if ($unreadCount > 0)
                 <x-account::badge class="bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
                     <x-account::icon name="bell" class="mr-1 h-3 w-3" />
-                    {{ $unreadCount }} unread
+{{ $unreadCount }} {{ __('account.notifications.unread') }}
                 </x-account::badge>
             @endif
         </x-slot:badges>
@@ -41,8 +41,8 @@
         <div class="p-4 sm:p-6">
             <div class="flex items-center justify-between">
                 <x-account::section-header
-                    title="Received notifications"
-                    description="{{ $unreadCount }} unread, {{ count($inbox) }} total"
+                    title="{{ __('account.notifications.received') }}"
+                    description="{{ __('account.notifications.received_desc', ['unread' => $unreadCount, 'total' => count($inbox)]) }}"
                 />
                 @if ($unreadCount > 0)
                     <button
@@ -50,7 +50,7 @@
                         wire:click="markAllAsRead"
                         class="text-xs font-medium text-blue-600 transition hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                     >
-                        Mark all as read
+                        {{ __('account.notifications.mark_all_read') }}
                     </button>
                 @endif
             </div>
@@ -61,8 +61,8 @@
                         @php
                             $notifData = $notif['data'] ?? [];
                             $title = $notifData['title'] ?? match ($notif['type'] ?? '') {
-                                'NewDeviceLoginNotification' => 'New device login',
-                                default => 'Notification',
+                                'NewDeviceLoginNotification' => __('account.notifications.new_device_login'),
+                                default => __('account.notifications.notification'),
                             };
                         @endphp
                         <div class="flex items-center justify-between gap-3 rounded-lg p-3 transition hover:bg-gray-50 dark:hover:bg-gray-800/50 {{ $notif['is_unread'] ? 'bg-blue-50/50 dark:bg-blue-950/20' : '' }}">
@@ -90,7 +90,7 @@
                                     wire:click="markAsRead('{{ $notif['id'] }}')"
                                     class="shrink-0 text-xs text-gray-400 transition hover:text-blue-600 dark:hover:text-blue-400"
                                 >
-                                    Mark read
+                                    {{ __('account.notifications.mark_read') }}
                                 </button>
                             @endif
                         </div>
@@ -100,10 +100,10 @@
                 <div class="mt-4 rounded-lg border-2 border-dashed border-gray-200 p-6 text-center dark:border-gray-700">
                     <x-account::icon name="bell" class="mx-auto h-8 w-8 text-gray-300 dark:text-gray-600" />
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-                        No notifications yet.
+                        {{ __('account.notifications.empty') }}
                     </p>
                     <p class="text-xs text-gray-400 dark:text-gray-500">
-                        You will see notifications here when a new device logs into your account.
+                        {{ __('account.notifications.empty_desc') }}
                     </p>
                 </div>
             @endif

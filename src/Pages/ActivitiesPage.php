@@ -11,7 +11,7 @@ use YezzMedia\Account\Support\ActivityManager;
 
 final class ActivitiesPage extends AccountPage
 {
-    protected static ?string $slug = 'activity-page';
+    protected static ?string $slug = 'activity';
 
     protected string $view = 'account::pages.activity';
 
@@ -104,12 +104,12 @@ final class ActivitiesPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Activity';
+        return $this->translate('account.pages.activity.title', 'Activity');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Complete history of actions across all areas of your account.';
+        return $this->translate('account.pages.activity.description', 'Complete history of actions across all areas of your account.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

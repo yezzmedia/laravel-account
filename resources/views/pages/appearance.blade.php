@@ -14,8 +14,8 @@
 
     {{-- Page Header --}}
     <x-account::page-header
-        :title="$pageTitle ?? 'Appearance'"
-        :subtitle="$pageDescription ?? 'Choose your preferred color scheme.'"
+        :title="$pageTitle ?? __('account.pages.appearance.title')"
+        :subtitle="$pageDescription ?? __('account.pages.appearance.description')"
     >
         <x-slot:icon>
             <x-account::icon name="palette" class="h-5 w-5" />
@@ -23,7 +23,7 @@
         <x-slot:badges>
             <x-account::badge class="bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400">
                 <x-account::icon name="palette" class="mr-1 h-3 w-3" />
-                {{ ucfirst($current) }} mode
+                {{ __('account.appearance.mode', ['theme' => ucfirst($current)]) }}
             </x-account::badge>
         </x-slot:badges>
     </x-account::page-header>
@@ -31,7 +31,7 @@
     {{-- Theme Cards --}}
     <x-account::account-card>
         <div class="p-4 sm:p-6">
-            <x-account::section-header title="Choose theme" description="Light, Dark, or system default." />
+            <x-account::section-header title="{{ __('account.appearance.choose_theme') }}" description="{{ __('account.appearance.choose_theme_desc') }}" />
 
             <div class="mt-4 grid gap-4 sm:grid-cols-3">
                 @foreach ($themes as $theme)

@@ -22,6 +22,8 @@ use YezzMedia\Account\Support\SecurityManager;
 
 final class SecurityPage extends AccountPage
 {
+    protected static ?string $slug = 'security';
+
     protected string $view = 'account::pages.security';
 
     protected static \UnitEnum|string|null $navigationGroup = 'General';
@@ -186,12 +188,12 @@ final class SecurityPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Security';
+        return $this->translate('account.pages.security.title', 'Security');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Password, two-factor, and security notifications.';
+        return $this->translate('account.pages.security.description', 'Password, two-factor, and security notifications.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

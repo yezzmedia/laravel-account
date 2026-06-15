@@ -11,6 +11,8 @@ use YezzMedia\Account\Support\AppearanceManager;
 
 final class AppearancePage extends AccountPage
 {
+    protected static ?string $slug = 'appearance';
+
     protected string $view = 'account::pages.appearance';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Account';
@@ -61,12 +63,12 @@ final class AppearancePage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Appearance';
+        return $this->translate('account.pages.appearance.title', 'Appearance');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Customize the look and feel.';
+        return $this->translate('account.pages.appearance.description', 'Choose your preferred color scheme.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

@@ -31,8 +31,8 @@
 <div class="space-y-6">
     {{-- Activity Hero --}}
     <x-account::page-header
-        :title="$pageTitle ?? 'Activity'"
-        :subtitle="$pageDescription ?? 'Complete history of actions across all areas of your account.'"
+        :title="$pageTitle ?? __('account.pages.activity.title')"
+        :subtitle="$pageDescription ?? __('account.pages.activity.description')"
         color="blue"
     >
         <x-slot:icon>
@@ -41,7 +41,7 @@
         <x-slot:badges>
             <x-account::badge class="bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
                 <x-account::icon name="activity" class="mr-1 h-3 w-3" />
-                {{ $total }} {{ $total === 1 ? 'entry' : 'entries' }}
+{{ $total }} {{ $total === 1 ? __('account.activity.entry') : __('account.activity.entries') }}
             </x-account::badge>
         </x-slot:badges>
 
@@ -67,7 +67,7 @@
                     {{ $activeCategory === null
                         ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 ring-2 ring-offset-1 ring-offset-white dark:ring-offset-gray-900'
                         : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700' }}">
-                All ({{ count($items) }})
+                {{ __('account.activity.all_categories') }} ({{ count($items) }})
             </button>
             @foreach ($counts as $cat => $cnt)
                 <button wire:click="filterByCategory('{{ $cat }}')"
@@ -83,7 +83,7 @@
     {{-- Activity Timeline --}}
     <x-account::account-card>
         <div class="p-4 sm:p-6">
-            <x-account::section-header title="Activity timeline" description="{{ $total }} {{ $total === 1 ? 'entry' : 'entries' }}" />
+            <x-account::section-header title="{{ __('account.activity.timeline') }}" description="{{ $total }} {{ $total === 1 ? __('account.activity.entry') : __('account.activity.entries') }}" />
 
             @forelse ($grouped as $dateLabel => $entries)
                 <div class="mt-4 flex items-center gap-2 first:mt-2">
@@ -100,7 +100,7 @@
                         <div class="flex min-w-0 items-start gap-3">
                             <x-account::icon-tile :icon="$catIcons[$cat] ?? 'activity'" :color="$catColors[$cat] ?? 'gray'" />
                             <div class="min-w-0">
-                                <div class="truncate text-sm font-medium text-gray-900 dark:text-white">{{ $item['title'] ?? 'Unknown' }}</div>
+                                <div class="truncate text-sm font-medium text-gray-900 dark:text-white">{{ $item['title'] ?? __('account.activity.unknown') }}</div>
                                 <div class="mt-0.5 truncate text-xs text-gray-500 dark:text-gray-400">
                                     {{ $item['detail'] ?? '' }}@if (! empty($item['detail']) && ! empty($item['meta'])) · @endif{{ $item['meta'] ?? '' }}
                                 </div>
@@ -114,8 +114,8 @@
             @empty
                 <div class="mt-4">
                     <x-account::empty-state
-                        :title="$activeCategory !== null ? 'No ' . ($catLabels[$activeCategory] ?? $activeCategory) . ' activity' : 'No activity yet'"
-                        description="{{ $activeCategory !== null ? 'No entries found for this category.' : 'Your account actions will appear here.' }}"
+                        :title="$activeCategory !== null ? __('account.activity.no_category_activity', ['category' => $catLabels[$activeCategory] ?? $activeCategory]) : __('account.empty.activity.title')"
+                        description="{{ $activeCategory !== null ? __('account.activity.no_entries_category') : __('account.empty.activity.description') }}"
                     >
                         <x-slot:icon>
                             <x-account::icon name="activity" class="h-8 w-8" />
@@ -128,20 +128,20 @@
             @if ($totalPages > 1)
                 <div class="mt-6 flex items-center justify-between border-t border-gray-100 pt-4 dark:border-gray-800">
                     <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-                        <span>Show</span>
+                        <span>{{ __('account.activity.show') }}</span>
                         <select wire:model.live="perPage"
                             class="rounded-md border-gray-200 text-xs dark:border-gray-700 dark:bg-gray-800">
                             <option value="10">10</option>
                             <option value="20">20</option>
                             <option value="50">50</option>
                         </select>
-                        <span>per page</span>
+                        <span>{{ __('account.activity.per_page') }}</span>
                     </div>
                     <div class="flex items-center gap-1">
                         @if ($currentPage > 1)
                             <button wire:click="goToPage(1)"
                                 class="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800">
-                                First
+                                {{ __('account.activity.first') }}
                             </button>
                             <button wire:click="goToPage({{ $currentPage - 1 }})"
                                 class="inline-flex items-center rounded-lg p-1 text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800">
@@ -149,7 +149,7 @@
                             </button>
                         @endif
                         <span class="px-2 text-xs text-gray-500 dark:text-gray-400">
-                            Page {{ $currentPage }} of {{ $totalPages }}
+                            {{ __('account.activity.page_of', ['current' => $currentPage, 'total' => $totalPages]) }}
                         </span>
                         @if ($currentPage < $totalPages)
                             <button wire:click="goToPage({{ $currentPage + 1 }})"
@@ -158,7 +158,7 @@
                             </button>
                             <button wire:click="goToPage({{ $totalPages }})"
                                 class="inline-flex items-center rounded-lg px-2 py-1 text-xs font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800">
-                                Last
+                                {{ __('account.activity.last') }}
                             </button>
                         @endif
                     </div>

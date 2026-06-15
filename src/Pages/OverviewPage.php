@@ -23,12 +23,12 @@ final class OverviewPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Overview';
+        return $this->translate('account.pages.overview.title', 'Overview');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Your account at a glance.';
+        return $this->translate('account.pages.overview.description', 'Your account at a glance.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

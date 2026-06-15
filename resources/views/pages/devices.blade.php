@@ -21,8 +21,8 @@
 <div class="space-y-6">
     {{-- Devices Hero --}}
     <x-account::page-header
-        :title="$pageTitle ?? 'Devices & Sessions'"
-        :subtitle="$pageDescription ?? 'Manage your active sessions and signed-in devices.'"
+        :title="$pageTitle ?? __('account.pages.devices.title')"
+        :subtitle="$pageDescription ?? __('account.pages.devices.description')"
         color="blue"
     >
         <x-slot:icon>
@@ -31,12 +31,12 @@
         <x-slot:badges>
             <x-account::badge class="bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
                 <x-account::icon name="monitor" class="mr-1 h-3 w-3" />
-                {{ $total }} {{ $total === 1 ? 'session' : 'sessions' }}
+                {{ $total }} {{ $total === 1 ? __('account.devices.session') : __('account.devices.sessions') }}
             </x-account::badge>
             @if ($supportsInv && $othersCount > 0)
                 <x-account::badge class="bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
                     <x-account::icon name="smartphone" class="mr-1 h-3 w-3" />
-                    {{ $othersCount }} other {{ $othersCount === 1 ? 'device' : 'devices' }}
+                    {{ $othersCount }} {{ $othersCount === 1 ? __('account.devices.other_device') : __('account.devices.other_devices') }}
                 </x-account::badge>
             @endif
         </x-slot:badges>
@@ -48,7 +48,7 @@
                         <div class="flex items-center gap-2">
                             <x-account::icon name="monitor" class="text-blue-500 h-4 w-4" />
                             <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ $current['browser'] ?? 'Unknown' }} on {{ $current['platform'] ?? 'Unknown' }}
+{{ $current['browser'] ?? __('account.devices.unknown') }} on {{ $current['platform'] ?? __('account.devices.unknown') }}
                             </span>
                         </div>
                     </div>
@@ -61,7 +61,7 @@
                     </x-account::badge>
                     <x-account::badge class="bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                         <x-account::icon name="smartphone" class="mr-1 h-3 w-3" />
-                        {{ $current['platform'] ?? 'Unknown' }}
+                        {{ $current['platform'] ?? __('account.devices.unknown') }}
                     </x-account::badge>
                     <x-account::badge class="bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                         <x-account::icon name="globe" class="mr-1 h-3 w-3" />
@@ -83,9 +83,9 @@
                 <div class="flex items-start gap-3">
                     <x-account::icon-tile icon="info" color="amber" size="lg" />
                     <div>
-                        <p class="text-sm font-medium text-gray-900 dark:text-white">Limited session overview</p>
+                        <p class="text-sm font-medium text-gray-900 dark:text-white">{{ __('account.devices.limited_driver_title') }}</p>
                         <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                            Your session driver ({{ $driverName }}) does not support full session management. Only database-based sessions offer full device management.
+                            {{ __('account.devices.limited_driver_body', ['driver' => $driverName]) }}
                         </p>
                     </div>
                 </div>
@@ -96,8 +96,8 @@
     {{-- Quick Stats --}}
     @if ($supportsInv)
         <div class="grid gap-4 sm:grid-cols-2">
-            <x-account::stat-card label="Active sessions" :value="(string) $total" color="text-blue-600 dark:text-blue-400" />
-            <x-account::stat-card label="Other devices" :value="(string) $othersCount" :color="$othersCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'" />
+            <x-account::stat-card :label="__('account.devices.active_sessions')" :value="(string) $total" color="text-blue-600 dark:text-blue-400" />
+            <x-account::stat-card :label="__('account.devices.other_count')" :value="(string) $othersCount" :color="$othersCount > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'" />
         </div>
     @endif
 
@@ -106,10 +106,10 @@
         <x-account::account-card>
             <div class="p-4 sm:p-6">
                 <div class="flex items-center justify-between">
-                    <x-account::section-header title="This device" description="The session you are currently using." />
+                    <x-account::section-header title="{{ __('account.devices.this_device') }}" description="{{ __('account.devices.this_device_desc') }}" />
                     <x-account::badge class="bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
                         <span class="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500"></span>
-                        Active
+                        {{ __('account.ui.active') }}
                     </x-account::badge>
                 </div>
 
@@ -117,7 +117,7 @@
                     <x-account::icon-tile :icon="$deviceIcon($current['device'] ?? '')" color="blue" size="lg" />
                     <div>
                         <div class="text-sm font-semibold text-gray-900 dark:text-white">
-                            {{ $current['browser'] ?? 'Unknown' }} on {{ $current['platform'] ?? 'Unknown' }}
+                            {{ $current['browser'] ?? __('account.devices.unknown') }} on {{ $current['platform'] ?? __('account.devices.unknown') }}
                         </div>
                         <div class="text-xs text-gray-500 dark:text-gray-400">
                             {{ $current['device'] ?? '' }} · {{ $current['country'] ?? '—' }}
@@ -126,9 +126,9 @@
                 </div>
 
                 <div class="mt-4 grid gap-3 sm:grid-cols-3">
-                    <x-account::status-tile label="IP address" :value="$current['ip'] ?? '—'" />
-                    <x-account::status-tile label="Location" :value="$current['country'] ?? '—'" />
-                    <x-account::status-tile label="Last activity" :value="$current['last_active'] ?? '—'" />
+                    <x-account::status-tile :label="__('account.devices.ip_address')" :value="$current['ip'] ?? '—'" />
+                    <x-account::status-tile :label="__('account.devices.location')" :value="$current['country'] ?? '—'" />
+                    <x-account::status-tile :label="__('account.devices.last_activity')" :value="$current['last_active'] ?? '—'" />
                 </div>
             </div>
         </x-account::account-card>
@@ -138,7 +138,7 @@
     @if ($supportsInv)
         <x-account::account-card>
             <div class="p-4 sm:p-6">
-                <x-account::section-header title="Other devices" :description="$othersCount . ' other active ' . ($othersCount === 1 ? 'session' : 'sessions')" />
+                <x-account::section-header title="{{ __('account.devices.other_devices_section') }}" :description="__('account.devices.other_devices_desc', ['count' => $othersCount])" />
 
                 @forelse ($others as $session)
                     <div class="mt-3 flex items-center justify-between gap-3 first:mt-4">
@@ -146,7 +146,7 @@
                             <x-account::icon-tile :icon="$deviceIcon($session['device'] ?? '')" color="gray" />
                             <div class="min-w-0">
                                 <div class="text-sm font-medium text-gray-900 dark:text-white truncate">
-                                    {{ $session['browser'] ?? 'Unknown' }} — {{ $session['platform'] ?? 'Unknown' }}
+                                    {{ $session['browser'] ?? __('account.devices.unknown') }} — {{ $session['platform'] ?? __('account.devices.unknown') }}
                                 </div>
                                 <div class="text-xs text-gray-500 dark:text-gray-400 truncate">
                                     {{ $session['device'] ?? '' }} · {{ $session['country'] ?? '' }} · {{ $session['last_active'] ?? '' }}
@@ -158,9 +158,9 @@
                             <button
                                 type="button"
                                 wire:click="terminateSession('{{ $session['id'] }}')"
-                                wire:confirm="Terminate this session? The user will be signed out and need to sign in again."
+                                wire:confirm="{{ __('account.devices.terminate_confirm') }}"
                                 class="inline-flex items-center justify-center rounded-lg p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-colors"
-                                aria-label="Terminate session"
+                                aria-label="{{ __('account.devices.terminate_session') }}"
                             >
                                 <x-account::icon name="x" class="h-4 w-4" />
                             </button>
@@ -169,8 +169,8 @@
                 @empty
                     <div class="mt-4">
                         <x-account::empty-state
-                            title="No other devices"
-                            description="There are no other active sessions."
+                            title="{{ __('account.empty.devices.title') }}"
+                            description="{{ __('account.empty.devices.description') }}"
                         >
                             <x-slot:icon>
                                 <x-account::icon name="monitor" class="h-8 w-8" />

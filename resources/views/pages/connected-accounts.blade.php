@@ -7,8 +7,8 @@
 <div class="space-y-6">
     {{-- Connected Accounts Hero --}}
     <x-account::page-header
-        :title="$pageTitle ?? 'Connected accounts'"
-        :subtitle="$pageDescription ?? 'Manage linked external social accounts and services.'"
+        :title="$pageTitle ?? __('account.pages.connected_accounts.title')"
+        :subtitle="$pageDescription ?? __('account.pages.connected_accounts.description')"
         color="emerald"
     >
         <x-slot:icon>
@@ -17,7 +17,7 @@
         <x-slot:badges>
             <x-account::badge class="bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
                 <x-account::icon name="link" class="mr-1 h-3 w-3" />
-                {{ $linkedCount }} {{ $linkedCount === 1 ? 'account' : 'accounts' }} linked
+                {{ $linkedCount }} {{ $linkedCount === 1 ? __('account.connected_accounts.account') : __('account.connected_accounts.accounts') }} {{ __('account.connected_accounts.linked') }}
             </x-account::badge>
         </x-slot:badges>
 
@@ -45,7 +45,7 @@
     @if ($linkedCount > 0)
         <x-account::account-card>
             <div class="p-4 sm:p-6">
-                <x-account::section-header title="Linked accounts" description="External accounts that are linked to your profile." />
+                <x-account::section-header title="{{ __('account.connected_accounts.linked_accounts') }}" description="{{ __('account.connected_accounts.linked_accounts_desc') }}" />
 
                 <div class="mt-4 space-y-2">
                     @foreach ($accounts as $accountRow)
@@ -63,14 +63,14 @@
                                             <span class="text-gray-300 dark:text-gray-600">·</span>
                                         @endif
                                         @if (! empty($accountRow['connected_at']))
-                                            <span>Linked {{ $accountRow['connected_at'] }}</span>
+                                            <span>{{ __('account.connected_accounts.linked_at', ['date' => $accountRow['connected_at']]) }}</span>
                                         @endif
                                     </div>
                                 </div>
                             </div>
                             <x-account::badge class="bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
                                 <x-account::icon name="check" class="mr-1 h-3 w-3" />
-                                Active
+                                {{ __('account.ui.active') }}
                             </x-account::badge>
                         </div>
                     @endforeach
@@ -79,8 +79,8 @@
         </x-account::account-card>
     @else
         <x-account::empty-state
-            title="No connected accounts"
-            description="Link external accounts for fast login."
+            title="{{ __('account.empty.connected_accounts.title') }}"
+            description="{{ __('account.empty.connected_accounts.description') }}"
         >
             <x-slot:icon>
                 <x-account::icon name="link" class="h-8 w-8" />
@@ -91,7 +91,7 @@
     {{-- Available Providers --}}
     <x-account::account-card>
         <div class="p-4 sm:p-6">
-            <x-account::section-header title="Available providers" description="Choose a provider to link your account." />
+            <x-account::section-header title="{{ __('account.connected_accounts.available_providers') }}" description="{{ __('account.connected_accounts.available_providers_desc') }}" />
 
             <div class="mt-4 grid gap-3 sm:grid-cols-3">
                 @foreach ($providers as $provider)
@@ -111,7 +111,7 @@
                             @if ($isLinked)
                                 <span class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
                                     <x-account::icon name="check" class="h-3 w-3" />
-                                    Linked
+                                    {{ __('account.connected_accounts.linked') }}
                                 </span>
                             @else
                                 {{ $provider['key'] ?? '' }}

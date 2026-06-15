@@ -18,6 +18,8 @@ use YezzMedia\Account\Support\PrivacyManager;
 
 final class PrivacyPage extends AccountPage
 {
+    protected static ?string $slug = 'privacy';
+
     protected string $view = 'account::pages.privacy';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Account';
@@ -133,12 +135,12 @@ final class PrivacyPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Privacy';
+        return $this->translate('account.pages.privacy.title', 'Privacy');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Control your data and account lifecycle.';
+        return $this->translate('account.pages.privacy.description', 'Control your data and account lifecycle.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

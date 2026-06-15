@@ -51,6 +51,11 @@ abstract class AccountPage extends Page
         ];
     }
 
+    protected function translate(string $key, string $fallback): string
+    {
+        return trans()->has($key) ? __($key) : $fallback;
+    }
+
     public function getTitle(): string
     {
         return $this->getPageTitle();

@@ -48,16 +48,16 @@ The account panel is mounted at `/account` by default.
 | Page | Route |
 |------|-------|
 | Overview | `/account` |
-| Profile | `/account/profile-page` |
-| Security | `/account/security-page` |
-| Devices | `/account/devices-page` |
-| Activity | `/account/activities-page` |
-| Privacy | `/account/privacy-page` |
-| Notifications | `/account/notifications-page` |
-| Connected Accounts | `/account/connected-accounts-page` |
-| API Tokens | `/account/api-tokens-page` |
-| Appearance | `/account/appearance-page` |
-| Support | `/account/support-page` |
+| Profile | `/account/profile` |
+| Security | `/account/security` |
+| Devices | `/account/devices` |
+| Activity | `/account/activity` |
+| Privacy | `/account/privacy` |
+| Notifications | `/account/notifications` |
+| Connected Accounts | `/account/connected-accounts` |
+| API Tokens | `/account/api-tokens` |
+| Appearance | `/account/appearance` |
+| Support | `/account/support` |
 
 ## Architecture
 

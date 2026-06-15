@@ -5,8 +5,8 @@
 
     {{-- Support Hero --}}
     <x-account::page-header
-        :title="$pageTitle ?? 'Help &amp; Support'"
-        :subtitle="$pageDescription ?? 'Helpful resources and support options.'"
+        :title="$pageTitle ?? __('account.pages.support.title')"
+        :subtitle="$pageDescription ?? __('account.pages.support.description')"
         color="sky"
     >
         <x-slot:icon>
@@ -15,7 +15,7 @@
         <x-slot:badges>
             <x-account::badge class="bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400">
                 <x-account::icon name="book" class="mr-1 h-3 w-3" />
-                {{ count($links) }} {{ count($links) === 1 ? 'resource' : 'resources' }}
+                {{ count($links) }} {{ count($links) === 1 ? __('account.support.resource') : __('account.support.resources') }}
             </x-account::badge>
         </x-slot:badges>
     </x-account::page-header>
@@ -23,10 +23,10 @@
     {{-- Quick Links --}}
     <x-account::account-card>
         <div class="p-4 sm:p-6">
-            <x-account::section-header title="Resources" description="Helpful documentation and support links." />
+            <x-account::section-header title="{{ __('account.support.resources_section') }}" description="{{ __('account.support.resources_section_desc') }}" />
 
             @if (count($links) === 0)
-                <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">No support links configured.</p>
+                <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">{{ __('account.support.empty') }}</p>
             @else
                 <div class="mt-4 grid gap-3 sm:grid-cols-2">
                     @foreach ($links as $link)

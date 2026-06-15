@@ -6,12 +6,12 @@
 
     $passwordExists = (bool) ($pageData['password']['exists'] ?? false);
 
-    $factors = [
-        ['key' => 'password', 'label' => 'Password', 'enabled' => $passwordExists],
-        ['key' => '2fa', 'label' => '2FA', 'enabled' => (bool) ($twoFactor['enabled'] ?? false)],
-        ['key' => 'recovery', 'label' => 'Recovery codes', 'enabled' => count($recovery) >= 8],
-        ['key' => 'alerts', 'label' => 'Login alerts', 'enabled' => true],
-    ];
+        $factors = [
+            ['key' => 'password', 'label' => __('account.security.password'), 'enabled' => $passwordExists],
+            ['key' => '2fa', 'label' => __('account.security.two_factor'), 'enabled' => (bool) ($twoFactor['enabled'] ?? false)],
+            ['key' => 'recovery', 'label' => __('account.security.recovery_codes'), 'enabled' => count($recovery) >= 8],
+            ['key' => 'alerts', 'label' => __('account.security.login_alerts'), 'enabled' => true],
+        ];
 
     $scoreTone = match (true) {
         $score >= 100 => 'success',
@@ -28,8 +28,8 @@
 <div class="space-y-6">
     {{-- Security Hero --}}
     <x-account::page-header
-        :title="$pageTitle ?? 'Security'"
-        :subtitle="$pageDescription ?? 'Password, two-factor, and security notifications.'"
+        :title="$pageTitle ?? __('account.pages.security.title')"
+        :subtitle="$pageDescription ?? __('account.pages.security.description')"
         color="rose"
     >
         <x-slot:icon>
@@ -38,10 +38,10 @@
         <x-slot:badges>
             <x-account::badge :class="$twoFactor['enabled'] ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400'">
                 <x-account::icon name="shield" class="mr-1 h-3 w-3" />
-                2FA {{ $twoFactor['enabled'] ? 'active' : 'inactive' }}
+                {{ $twoFactor['enabled'] ? __('account.security.2fa_active') : __('account.security.2fa_inactive') }}
             </x-account::badge>
             <x-account::badge :class="$scoreBadgeClass">
-                Score: {{ (int) $score }}% · {{ $scoreLabel }}
+                {{ __('account.security.score_label', ['score' => (int) $score]) }} · {{ $scoreLabel }}
             </x-account::badge>
         </x-slot:badges>
 
@@ -50,7 +50,7 @@
                 <div class="flex items-center gap-3">
                     <div class="flex items-center gap-2">
                         <x-account::icon name="shield" class="{{ $score >= 100 ? 'text-emerald-500' : ($score >= 50 ? 'text-amber-500' : 'text-rose-500') }} h-4 w-4" />
-                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Security {{ (int) $score }}%</span>
+                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('account.security.security_score', ['score' => (int) $score]) }}</span>
                     </div>
                     <x-account::progress-bar :value="$score" :max="100" :tone="$scoreTone" class="w-32" />
                 </div>
@@ -73,12 +73,12 @@
     {{-- Two-Factor Status & Recovery Codes --}}
     <x-account::account-card>
         <div class="p-4 sm:p-6">
-            <x-account::section-header title="Two-factor authentication" description="Add an extra layer of security to your account." />
+            <x-account::section-header title="{{ __('account.security.two_factor_section') }}" description="{{ __('account.security.two_factor_section_desc') }}" />
 
             <div class="mt-4 space-y-3">
                 <x-account::status-tile
-                    label="Status"
-                    :value="$twoFactor['enabled'] ? 'Active' : 'Inactive'"
+                    :label="__('account.security.status')"
+                    :value="$twoFactor['enabled'] ? __('account.ui.active') : __('account.ui.inactive')"
                     :tone="$twoFactor['enabled'] ? 'success' : 'danger'"
                 />
             </div>
@@ -86,7 +86,7 @@
             @if (count($recovery) > 0)
                 <div class="mt-4 border-t border-gray-100 pt-4 dark:border-gray-800">
                     <div class="flex items-center justify-between">
-                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Recovery codes</span>
+                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('account.security.recovery_codes_label') }}</span>
                         {{ $this->regenerateAction }}
                     </div>
                     <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

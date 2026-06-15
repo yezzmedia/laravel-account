@@ -12,6 +12,8 @@ use YezzMedia\Account\Support\ApiTokenManager;
 
 final class ApiTokensPage extends AccountPage
 {
+    protected static ?string $slug = 'api-tokens';
+
     protected string $view = 'account::pages.api-tokens';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Account';
@@ -33,12 +35,12 @@ final class ApiTokensPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'API Tokens';
+        return $this->translate('account.pages.api_tokens.title', 'API Tokens');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Manage personal access tokens.';
+        return $this->translate('account.pages.api_tokens.description', 'Personal access tokens for API usage.');
     }
 
     public function openCreateForm(): void

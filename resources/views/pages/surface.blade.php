@@ -152,9 +152,9 @@
                         >
                             <x-account::icon name="arrow-right" class="h-3.5 w-3.5" />
                             @if ($hasDashboard && str_starts_with(request()->path(), 'account'))
-                                Back to hub
+                                {{ __('account.ui.back_to_hub') }}
                             @else
-                                Dashboard
+                                {{ __('account.ui.dashboard') }}
                             @endif
                         </a>
                     </div>
@@ -177,9 +177,9 @@
                             <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600">
                                 <x-account::icon name="user" class="h-4 w-4 text-white" />
                             </div>
-                            <span class="text-sm font-semibold text-gray-900 dark:text-white">Account</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('account.account.brand') }}</span>
                         </a>
-                        <button type="button" @click="mobileMenuOpen = false" aria-label="Close menu" class="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <button type="button" @click="mobileMenuOpen = false" aria-label="{{ __('account.ui.close_menu') }}" class="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
                             <x-account::icon name="x" class="h-5 w-5" />
                         </button>
                     </div>

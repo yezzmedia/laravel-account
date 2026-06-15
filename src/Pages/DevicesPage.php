@@ -17,6 +17,8 @@ use YezzMedia\Account\Support\DeviceManager;
 
 final class DevicesPage extends AccountPage
 {
+    protected static ?string $slug = 'devices';
+
     protected string $view = 'account::pages.devices';
 
     protected static \UnitEnum|string|null $navigationGroup = 'General';
@@ -98,12 +100,12 @@ final class DevicesPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Devices';
+        return $this->translate('account.pages.devices.title', 'Devices & Sessions');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Active devices and sessions.';
+        return $this->translate('account.pages.devices.description', 'Manage your active sessions and signed-in devices.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

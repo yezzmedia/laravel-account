@@ -76,7 +76,7 @@ it('exposes navigation grouped by General and Account sections', function (): vo
         ->and($navigation['General']['items'][0]['route'])->toBe('/account')
         ->and($navigation['General']['items'][0]['icon'])->toBe('grid')
         ->and($navigation['General']['items'][2]['label'])->toBe('Security')
-        ->and($navigation['General']['items'][2]['route'])->toBe('/account/security-page')
+        ->and($navigation['General']['items'][2]['route'])->toBe('/account/security')
         ->and($navigation['General']['items'][2]['icon'])->toBe('lock')
         ->and($navigation['Account']['items'][4]['label'])->toBe('Appearance')
         ->and($navigation['Account']['items'][5]['label'])->toBe('Support')

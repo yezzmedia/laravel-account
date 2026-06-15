@@ -9,6 +9,8 @@ use YezzMedia\Account\Support\ConnectedAccountManager;
 
 final class ConnectedAccountsPage extends AccountPage
 {
+    protected static ?string $slug = 'connected-accounts';
+
     protected string $view = 'account::pages.connected-accounts';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Account';
@@ -21,12 +23,12 @@ final class ConnectedAccountsPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Connected Accounts';
+        return $this->translate('account.pages.connected_accounts.title', 'Connected Accounts');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Manage linked external social accounts and services.';
+        return $this->translate('account.pages.connected_accounts.description', 'Manage linked external social accounts and services.');
     }
 
     protected function pageData(?Authenticatable $user = null): array

@@ -17,6 +17,8 @@ use YezzMedia\Account\Support\NotificationManager;
 
 final class NotificationsPage extends AccountPage
 {
+    protected static ?string $slug = 'notifications';
+
     protected string $view = 'account::pages.notifications';
 
     protected static \UnitEnum|string|null $navigationGroup = 'Account';
@@ -116,12 +118,12 @@ final class NotificationsPage extends AccountPage
 
     protected function getPageTitle(): string
     {
-        return 'Notifications';
+        return $this->translate('account.pages.notifications.title', 'Notifications');
     }
 
     protected function getPageDescription(): string
     {
-        return 'Control how and when you are notified.';
+        return $this->translate('account.pages.notifications.description', 'Control how and when you are notified.');
     }
 
     protected function pageData(?Authenticatable $user = null): array
