@@ -184,6 +184,8 @@ final class ProfilePage extends AccountPage
             ->title(__('account::profile.updated_title'))
             ->body(__('account::profile.updated_body'))
             ->send();
+
+        $this->js('setTimeout(() => window.location.reload(), 800)');
     }
 
     protected function getPageTitle(): string

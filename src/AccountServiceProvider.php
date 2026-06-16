@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
+use YezzMedia\Account\Http\Middleware\SetUserLocale;
 use YezzMedia\Account\Notifications\NewDeviceLoginNotification;
 use YezzMedia\Account\Support\AccountExtensionRegistry;
 use YezzMedia\Account\Support\AccountManager;
@@ -81,6 +82,7 @@ class AccountServiceProvider extends PackageServiceProvider
             security: $app->make(SecurityManager::class),
             devices: $app->make(DeviceManager::class),
             activity: $app->make(ActivityManager::class),
+            profileManager: $app->make(ProfileManager::class),
         ));
         $this->app->singleton(PrivacyManager::class, fn ($app) => new PrivacyManager(
             account: $app->make(AccountManager::class),
@@ -100,6 +102,8 @@ class AccountServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        $this->app->make('router')->pushMiddlewareToGroup('web', SetUserLocale::class);
+
         if (class_exists(DashboardUserMenuRegistry::class)) {
             $this->app->make(DashboardUserMenuRegistry::class)->add(
                 new DashboardUserMenuItem(

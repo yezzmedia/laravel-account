@@ -13,6 +13,7 @@ final class OverviewManager
         private readonly SecurityManager $security,
         private readonly DeviceManager $devices,
         private readonly ActivityManager $activity,
+        private readonly ProfileManager $profileManager,
     ) {}
 
     /**
@@ -26,6 +27,7 @@ final class OverviewManager
         $securityData = $this->security->pageData($user);
         $deviceData = $this->devices->pageData($user);
         $activityData = $this->activity->pageData($user);
+        $profileData = $this->profileManager->pageData($user);
 
         return [
             'profile' => $profile,
@@ -33,6 +35,7 @@ final class OverviewManager
             'devices' => $deviceData,
             'activity' => $activityData,
             'stats' => $this->buildStats($securityData, $deviceData, $activityData),
+            'profileCompletion' => $profileData['completion'] ?? ['filled' => 0, 'total' => 0],
         ];
     }
 

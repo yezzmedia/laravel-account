@@ -115,6 +115,51 @@
                 </div>
             </div>
 
+            {{-- Language & Region --}}
+            <div class="p-4 sm:p-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1 h-4 bg-indigo-400"></span>
+                    <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        Language & Region
+                    </h2>
+                </div>
+                <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed mb-4">
+                    Choose your preferred language and timezone.
+                </p>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            <x-account::icon name="globe" class="h-3.5 w-3.5 inline-block mr-1" />
+                            Language
+                        </label>
+                        <select wire:model="data.locale" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                            <option value="">—</option>
+                            <option value="en">English</option>
+                            <option value="de">Deutsch</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                            <x-account::icon name="globe" class="h-3.5 w-3.5 inline-block mr-1" />
+                            Timezone
+                        </label>
+                        <select wire:model="data.timezone" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                            <option value="">—</option>
+                            <option value="UTC">UTC</option>
+                            <option value="Europe/Berlin">Europe/Berlin (CET)</option>
+                            <option value="Europe/London">Europe/London (GMT)</option>
+                            <option value="America/New_York">America/New York (EST)</option>
+                            <option value="America/Chicago">America/Chicago (CST)</option>
+                            <option value="America/Los_Angeles">America/Los Angeles (PST)</option>
+                            <option value="Asia/Tokyo">Asia/Tokyo (JST)</option>
+                            <option value="Asia/Shanghai">Asia/Shanghai (CST)</option>
+                            <option value="Australia/Sydney">Australia/Sydney (AEST)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
             {{-- Details --}}
             <div class="p-4 sm:p-6">
                 <div class="flex items-center gap-2 mb-4">
@@ -132,19 +177,9 @@
                         <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
                         <textarea wire:model="data.bio" rows="3" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"></textarea>
                     </div>
-                    <div class="grid gap-4 sm:grid-cols-2">
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
-                            <input type="text" wire:model="data.phone" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Locale</label>
-                            <select wire:model="data.locale" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
-                                <option value="">—</option>
-                                <option value="en">English</option>
-                                <option value="de">Deutsch</option>
-                            </select>
-                        </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
+                        <input type="text" wire:model="data.phone" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
                     </div>
                 </div>
             </div>

@@ -43,6 +43,14 @@ abstract class AccountPage extends Page
         $manager = app(AccountManager::class);
         $user = $manager->currentUser();
 
+        if ($user !== null) {
+            $locale = method_exists($user, 'getAttribute') ? $user->getAttribute('locale') : null;
+
+            if (is_string($locale) && $locale !== '') {
+                app()->setLocale($locale);
+            }
+        }
+
         return [
             'pageTitle' => $this->getPageTitle(),
             'pageDescription' => $this->getPageDescription(),

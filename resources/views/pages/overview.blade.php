@@ -13,31 +13,22 @@
     $sessionCount = (int) ($devices['stats']['total'] ?? 0);
     $joinedAtHuman = $profile['joined_at_human'] ?? null;
 
+    $profileCompletion = $pageData['profileCompletion'] ?? [];
+    $profileFilled = (int) ($profileCompletion['filled'] ?? 0);
+    $profileTotal = (int) ($profileCompletion['total'] ?? 0);
+    $profilePct = $profileTotal > 0 ? (int) round(($profileFilled / $profileTotal) * 100) : 0;
     $scoreTone = match (true) {
         $securityScore >= 100 => 'success',
         $securityScore >= 50 => 'warning',
         default => 'danger',
     };
-    $scoreColor = match ($scoreTone) {
-        'success' => 'bg-emerald-400',
-        'warning' => 'bg-amber-400',
-        default => 'bg-rose-400',
-    };
     $scoreBadgeClass = match ($scoreTone) {
-        'success' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
-        'warning' => 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-        default => 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400',
+        'success' => 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
+        'warning' => 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
+        default => 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400',
     };
-    $scoreBg = match ($scoreTone) {
-        'success' => 'bg-emerald-50/60 dark:bg-emerald-900/10',
-        'warning' => 'bg-amber-50/60 dark:bg-amber-900/10',
-        default => 'bg-rose-50/60 dark:bg-rose-900/10',
-    };
-    $scoreIcon = match ($scoreTone) {
-        'success' => 'text-emerald-500',
-        'warning' => 'text-amber-500',
-        default => 'text-rose-500',
-    };
+
+    $profileTone = $profilePct >= 100 ? 'success' : ($profilePct >= 50 ? 'warning' : 'danger');
 @endphp
 
 <div class="space-y-6">
@@ -51,11 +42,11 @@
             <x-account::avatar :name="$profile['initials'] ?? '?'" size="lg" />
         </x-slot:icon>
         <x-slot:badges>
-            <x-account::badge :class="$emailVerified ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'">
+            <x-account::badge :class="$emailVerified ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'">
                 <x-account::icon :name="$emailVerified ? 'check' : 'alert-circle'" class="mr-1 h-3 w-3" />
                 {{ $emailVerified ? __('account::overview.email_verified') : __('account::overview.email_pending') }}
             </x-account::badge>
-            <x-account::badge :class="$twoFactorEnabled ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'">
+            <x-account::badge :class="$twoFactorEnabled ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'">
                 <x-account::icon :name="$twoFactorEnabled ? 'shield' : 'alert-circle'" class="mr-1 h-3 w-3" />
                 {{ $twoFactorEnabled ? __('account::overview.2fa_active') : __('account::overview.2fa_inactive') }}
             </x-account::badge>
@@ -63,7 +54,7 @@
                 <x-account::icon name="shield" class="mr-1 h-3 w-3" />
                 {{ __('account::overview.security_section') }}: {{ $securityLabel }}
             </x-account::badge>
-            <x-account::badge class="bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+            <x-account::badge class="bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
                 <x-account::icon name="monitor" class="mr-1 h-3 w-3" />
                 {{ $sessionCount }} {{ $sessionCount === 1 ? __('account::devices.session') : __('account::devices.sessions') }}
             </x-account::badge>
@@ -74,7 +65,7 @@
                 <x-account::icon name="user" class="h-3.5 w-3.5" />
                 {{ __('account::overview.profile') }}
             </a>
-            <a href="{{ url('/'.trim((string) config('account.panel.path', 'account'), '/').'/security') }}" class="inline-flex items-center gap-1.5 border border-blue-300 bg-white px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:bg-gray-800 dark:text-blue-300 dark:hover:bg-blue-900/20">
+            <a href="{{ url('/'.trim((string) config('account.panel.path', 'account'), '/').'/security') }}" class="inline-flex items-center gap-1.5 border border-blue-300 bg-white px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-100 dark:border-blue-700 dark:bg-gray-800 dark:text-blue-300 dark:hover:bg-blue-900/20">
                 <x-account::icon name="lock" class="h-3.5 w-3.5" />
                 {{ __('account::overview.security') }}
             </a>
@@ -122,10 +113,10 @@
                             default => 'activity',
                         };
                         $iconBg = match ($iconColor) {
-                            'amber' => 'bg-amber-50 dark:bg-amber-900/20',
+                            'amber' => 'bg-amber-100 dark:bg-amber-900/20',
                             'purple' => 'bg-purple-50 dark:bg-purple-900/20',
                             'indigo' => 'bg-indigo-50 dark:bg-indigo-900/20',
-                            'blue' => 'bg-blue-50 dark:bg-blue-900/20',
+                            'blue' => 'bg-blue-100 dark:bg-blue-900/20',
                             default => 'bg-gray-50 dark:bg-gray-800',
                         };
                         $iconFg = match ($iconColor) {
@@ -136,7 +127,7 @@
                             default => 'text-gray-400',
                         };
                     @endphp
-                    <div class="flex items-center gap-3 px-3 py-3 border-l-2 border-transparent hover:border-blue-300 dark:hover:border-blue-700 hover:bg-blue-50/60 dark:hover:bg-blue-900/10 transition first:mt-0">
+                    <div class="flex items-center gap-3 px-3 py-3 border-l-2 border-transparent hover:border-blue-300 dark:hover:border-blue-700 hover:bg-blue-100/60 dark:hover:bg-blue-900/10 transition first:mt-0">
                         <span class="flex-shrink-0 w-8 h-8 {{ $iconBg }} flex items-center justify-center">
                             <x-account::icon :name="$iconName" class="h-4 w-4 {{ $iconFg }}" />
                         </span>
@@ -158,16 +149,32 @@
         <div class="border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
             <div class="p-4 sm:p-6">
                 <div class="flex items-center gap-2 mb-4">
-                    <span class="w-1 h-4 {{ $scoreColor }}"></span>
+                    <span class="w-1 h-4 {{ $scoreTone === 'success' ? 'bg-emerald-400' : ($scoreTone === 'warning' ? 'bg-amber-400' : 'bg-rose-400') }}"></span>
                     <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         {{ __('account::overview.security_section') }}
                     </h2>
                 </div>
 
                 <div class="space-y-4">
-                    <div class="flex items-center gap-3 p-3 {{ $scoreBg }} border-l-2 {{ $scoreColor }}">
-                        <span class="flex-shrink-0 w-10 h-10 {{ $scoreBg }} flex items-center justify-center">
-                            <x-account::icon name="shield" class="h-5 w-5 {{ $scoreIcon }}" />
+                    @php
+                        $scoreBorder = match (true) {
+                            $securityScore >= 100 => 'border-l-2 border-emerald-400 dark:border-emerald-600 bg-emerald-100 dark:bg-emerald-900/20',
+                            $securityScore >= 50 => 'border-l-2 border-amber-400 dark:border-amber-600 bg-amber-100 dark:bg-amber-900/20',
+                            default => 'border-l-2 border-rose-400 dark:border-rose-600 bg-rose-100 dark:bg-rose-900/20',
+                        };
+                        $profileBorder = match (true) {
+                            $profilePct >= 100 => 'border-l-2 border-emerald-400 dark:border-emerald-600 bg-emerald-100 dark:bg-emerald-900/20',
+                            $profilePct >= 50 => 'border-l-2 border-amber-400 dark:border-amber-600 bg-amber-100 dark:bg-amber-900/20',
+                            default => 'border-l-2 border-blue-400 dark:border-blue-600 bg-blue-100 dark:bg-blue-900/20',
+                        };
+                    @endphp
+                    <div class="flex items-center gap-3 p-3 {{ $scoreBorder }}">
+                        <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center {{ match (true) {
+                            $securityScore >= 100 => 'text-emerald-500',
+                            $securityScore >= 50 => 'text-amber-500',
+                            default => 'text-rose-500',
+                        } }}">
+                            <x-account::icon name="shield" class="h-5 w-5" />
                         </span>
                         <div class="flex-1 min-w-0">
                             <div class="text-lg font-bold text-gray-900 dark:text-white">{{ (int) $securityScore }}%</div>
@@ -176,6 +183,23 @@
                     </div>
 
                     <x-account::progress-bar :value="$securityScore" :max="100" :tone="$scoreTone" />
+
+                    <div class="flex items-center gap-3 p-3 {{ $profileBorder }}">
+                        <span class="flex-shrink-0 w-10 h-10 flex items-center justify-center {{ match (true) {
+                            $profilePct >= 100 => 'text-emerald-500',
+                            $profilePct >= 50 => 'text-amber-500',
+                            default => 'text-blue-500',
+                        } }}">
+                            <x-account::icon name="user" class="h-5 w-5" />
+                        </span>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-lg font-bold text-gray-900 dark:text-white">{{ $profilePct }}%</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400">
+                                {{ __('account::profile.profile_complete', ['pct' => $profilePct]) }}
+                                &middot; {{ $profileFilled }}/{{ $profileTotal }}
+                            </div>
+                        </div>
+                    </div>
 
                     <x-account::status-tile :label="__('account::overview.two_factor')" :value="$twoFactorEnabled ? __('account::ui.active') : __('account::ui.inactive')" :tone="$twoFactorEnabled ? 'success' : 'warning'" />
                     <x-account::status-tile :label="__('account::overview.email')" :value="$emailVerified ? __('account::ui.verified') : __('account::ui.pending')" :tone="$emailVerified ? 'success' : 'warning'" />

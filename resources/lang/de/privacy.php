@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    'export_enabled' => 'Export aktiviert',
+    'export_disabled' => 'Export deaktiviert',
+    'deletion_enabled' => 'Löschung aktiviert',
+    'deletion_disabled' => 'Löschung deaktiviert',
+    'export' => 'Export',
+    'exports' => 'Exporte',
+    'data_export_section' => 'Datenexport',
+    'available_formats' => 'Verfügbare Formate',
+    'export_history' => 'Exportverlauf',
+    'export_history_desc' => 'Your recent :count data export(s)',
+    'download' => 'Herunterladen',
+    'danger_zone' => 'Gefahrenzone',
+    'danger_zone_desc' => 'Deleting your account is irreversible. All data will be permanently removed.',
+    'delete_account' => 'Konto löschen',
+    'delete_account_desc' => 'Ihr Konto und alle zugehörigen Daten dauerhaft entfernen.',
+    'confirm_password' => 'Confirm your password',
+    'password_helper' => 'Enter your password to confirm account deletion. This action is irreversible.',
+    'delete_my_account' => 'Mein Konto löschen',
+    'deletion_requested_title' => 'Account deletion requested',
+    'deletion_requested_body' => 'Ihre Anfrage wurde übermittelt. Sie erhalten weitere Anweisungen.',
+    'request_export' => 'Datenexport anfordern',
+    'export_heading' => 'Request data export?',
+    'export_desc' => 'Ihre Daten werden gesammelt und eine ZIP-Datei wird zum Download erstellt.',
+    'export_ready_title' => 'Export bereit',
+    'export_ready_body' => 'Your data export has been generated and is available for download below.',
+    'export_started_title' => 'Export gestartet',
+    'export_started_body' => 'Your data export is being prepared. Check back shortly.',
+    'export_not_found_title' => 'Export not found',
+    'export_not_found_body' => 'This export is no longer available.',
+];
