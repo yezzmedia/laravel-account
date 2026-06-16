@@ -1,68 +1,87 @@
+@php
+    $profile = $pageData['profile'] ?? [];
+    $security = $pageData['security'] ?? [];
+    $devices = $pageData['devices'] ?? [];
+    $activity = $pageData['activity'] ?? [];
+    $stats = $pageData['stats'] ?? [];
+
+    $greetingName = $profile['name'] ?? 'there';
+    $twoFactorEnabled = (bool) ($security['twoFactor']['enabled'] ?? false);
+    $emailVerified = (bool) ($profile['email_verified'] ?? false);
+    $securityScore = (float) ($security['securityScore']['score'] ?? 0);
+    $securityLabel = (string) ($security['securityScore']['label'] ?? 'Weak');
+    $sessionCount = (int) ($devices['stats']['total'] ?? 0);
+    $joinedAtHuman = $profile['joined_at_human'] ?? null;
+
+    $scoreTone = match (true) {
+        $securityScore >= 100 => 'success',
+        $securityScore >= 50 => 'warning',
+        default => 'danger',
+    };
+    $scoreColor = match ($scoreTone) {
+        'success' => 'bg-emerald-400',
+        'warning' => 'bg-amber-400',
+        default => 'bg-rose-400',
+    };
+    $scoreBadgeClass = match ($scoreTone) {
+        'success' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
+        'warning' => 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
+        default => 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400',
+    };
+    $scoreBg = match ($scoreTone) {
+        'success' => 'bg-emerald-50/60 dark:bg-emerald-900/10',
+        'warning' => 'bg-amber-50/60 dark:bg-amber-900/10',
+        default => 'bg-rose-50/60 dark:bg-rose-900/10',
+    };
+    $scoreIcon = match ($scoreTone) {
+        'success' => 'text-emerald-500',
+        'warning' => 'text-amber-500',
+        default => 'text-rose-500',
+    };
+@endphp
+
 <div class="space-y-6">
     {{-- Welcome Hero --}}
-    @php
-        $profile = $pageData['profile'] ?? [];
-        $security = $pageData['security'] ?? [];
-        $devices = $pageData['devices'] ?? [];
-        $activity = $pageData['activity'] ?? [];
-        $stats = $pageData['stats'] ?? [];
-
-        $greetingName = $profile['name'] ?? __('account.overview.welcome_back', ['name' => 'there']);
-        $twoFactorEnabled = (bool) ($security['twoFactor']['enabled'] ?? false);
-        $emailVerified = (bool) ($profile['email_verified'] ?? false);
-        $securityScore = (float) ($security['securityScore']['score'] ?? 0);
-        $securityLabel = (string) ($security['securityScore']['label'] ?? 'Weak');
-        $sessionCount = (int) ($devices['stats']['total'] ?? 0);
-        $joinedAtHuman = $profile['joined_at_human'] ?? null;
-
-        $scoreTone = match (true) {
-            $securityScore >= 100 => 'success',
-            $securityScore >= 50 => 'warning',
-            default => 'danger',
-        };
-        $securityBadgeClass = match ($scoreTone) {
-            'success' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400',
-            'warning' => 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-            default => 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400',
-        };
-    @endphp
-
-    <x-account::hero
-        :title="__('account.overview.welcome_back', ['name' => $greetingName])"
-        :subtitle="$joinedAtHuman ? __('account.overview.member_since', ['date' => $joinedAtHuman]) : __('account.pages.overview.title')"
+    <x-account::page-header
+        :title="__('account::overview.welcome_back', ['name' => $greetingName])"
+        :subtitle="$joinedAtHuman ? __('account::overview.member_since', ['date' => $joinedAtHuman]) : null"
+        color="blue"
     >
-        <x-slot:avatar>
-            <x-account::avatar :name="$profile['initials'] ?? '?'" size="xl" class="ring-4 ring-white dark:ring-gray-900 shadow-lg" />
-        </x-slot:avatar>
-
+        <x-slot:icon>
+            <x-account::avatar :name="$profile['initials'] ?? '?'" size="lg" />
+        </x-slot:icon>
         <x-slot:badges>
-            <x-account::badge class="bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
-                <x-account::icon name="check" class="mr-1 h-3 w-3" />
-                {{ $emailVerified ? __('account.overview.email_verified') : __('account.overview.email_pending') }}
+            <x-account::badge :class="$emailVerified ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'">
+                <x-account::icon :name="$emailVerified ? 'check' : 'alert-circle'" class="mr-1 h-3 w-3" />
+                {{ $emailVerified ? __('account::overview.email_verified') : __('account::overview.email_pending') }}
             </x-account::badge>
             <x-account::badge :class="$twoFactorEnabled ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'">
                 <x-account::icon :name="$twoFactorEnabled ? 'shield' : 'alert-circle'" class="mr-1 h-3 w-3" />
-                {{ $twoFactorEnabled ? __('account.overview.2fa_active') : __('account.overview.2fa_inactive') }}
+                {{ $twoFactorEnabled ? __('account::overview.2fa_active') : __('account::overview.2fa_inactive') }}
             </x-account::badge>
-            <x-account::badge :class="$securityBadgeClass">
+            <x-account::badge class="{{ $scoreBadgeClass }}">
                 <x-account::icon name="shield" class="mr-1 h-3 w-3" />
-                {{ __('account.overview.security_section') }}: {{ $securityLabel }}
+                {{ __('account::overview.security_section') }}: {{ $securityLabel }}
+            </x-account::badge>
+            <x-account::badge class="bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">
+                <x-account::icon name="monitor" class="mr-1 h-3 w-3" />
+                {{ $sessionCount }} {{ $sessionCount === 1 ? __('account::devices.session') : __('account::devices.sessions') }}
             </x-account::badge>
         </x-slot:badges>
 
         <x-slot:actions>
-            <a href="{{ url('/'.trim((string) config('account.panel.path', 'account'), '/').'/profile') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
+            <a href="{{ url('/'.trim((string) config('account.panel.path', 'account'), '/').'/profile') }}" class="inline-flex items-center gap-1.5 border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
                 <x-account::icon name="user" class="h-3.5 w-3.5" />
-                {{ __('account.overview.profile') }}
+                {{ __('account::overview.profile') }}
             </a>
-            <a href="{{ url('/'.trim((string) config('account.panel.path', 'account'), '/').'/security') }}" class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-blue-700">
+            <a href="{{ url('/'.trim((string) config('account.panel.path', 'account'), '/').'/security') }}" class="inline-flex items-center gap-1.5 border border-blue-300 bg-white px-3 py-1.5 text-xs font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-700 dark:bg-gray-800 dark:text-blue-300 dark:hover:bg-blue-900/20">
                 <x-account::icon name="lock" class="h-3.5 w-3.5" />
-                {{ __('account.overview.security') }}
+                {{ __('account::overview.security') }}
             </a>
         </x-slot:actions>
-    </x-account::hero>
+    </x-account::page-header>
 
-    {{-- Stats Row --}}
+    {{-- Stats Cards --}}
     <div class="grid gap-4 sm:grid-cols-3">
         @foreach ($stats as $stat)
             <x-account::stat-card
@@ -73,12 +92,17 @@
         @endforeach
     </div>
 
-    {{-- Two-Column: Activity + Security Overview --}}
+    {{-- Two-Column: Activity + Security --}}
     <div class="grid gap-6 lg:grid-cols-3">
-        {{-- Recent Activity (2/3 width) --}}
-        <x-account::account-card class="lg:col-span-2">
+        {{-- Recent Activity --}}
+        <div class="lg:col-span-2 border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
             <div class="p-4 sm:p-6">
-                <x-account::section-header title="{{ __('account.overview.recent_activity') }}" description="{{ __('account.overview.recent_activity_desc') }}" />
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1 h-4 bg-blue-400"></span>
+                    <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ __('account::overview.recent_activity') }}
+                    </h2>
+                </div>
 
                 @php $recentItems = array_slice($activity['items'] ?? [], 0, 6); @endphp
                 @forelse ($recentItems as $item)
@@ -97,49 +121,72 @@
                             'permission' => 'key',
                             default => 'activity',
                         };
+                        $iconBg = match ($iconColor) {
+                            'amber' => 'bg-amber-50 dark:bg-amber-900/20',
+                            'purple' => 'bg-purple-50 dark:bg-purple-900/20',
+                            'indigo' => 'bg-indigo-50 dark:bg-indigo-900/20',
+                            'blue' => 'bg-blue-50 dark:bg-blue-900/20',
+                            default => 'bg-gray-50 dark:bg-gray-800',
+                        };
+                        $iconFg = match ($iconColor) {
+                            'amber' => 'text-amber-500',
+                            'purple' => 'text-purple-500',
+                            'indigo' => 'text-indigo-500',
+                            'blue' => 'text-blue-500',
+                            default => 'text-gray-400',
+                        };
                     @endphp
-                    <div class="mt-3 flex items-center gap-3 first:mt-4">
-                        <x-account::icon-tile :icon="$iconName" :color="$iconColor" />
+                    <div class="flex items-center gap-3 px-3 py-3 border-l-2 border-transparent hover:border-blue-300 dark:hover:border-blue-700 hover:bg-blue-50/60 dark:hover:bg-blue-900/10 transition first:mt-0">
+                        <span class="flex-shrink-0 w-8 h-8 {{ $iconBg }} flex items-center justify-center">
+                            <x-account::icon :name="$iconName" class="h-4 w-4 {{ $iconFg }}" />
+                        </span>
                         <div class="min-w-0">
-                            <div class="truncate text-sm font-medium text-gray-900 dark:text-white">{{ $item['title'] ?? __('account.activity.unknown') }}</div>
-                            <div class="truncate text-xs text-gray-500 dark:text-gray-400">{{ $item['detail'] ?? '' }} · {{ $item['meta'] ?? '' }}</div>
+                            <div class="text-sm font-medium text-gray-900 dark:text-white">{{ $item['title'] ?? __('account::activity.unknown') }}</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400">{{ $item['detail'] ?? '' }} · {{ $item['meta'] ?? '' }}</div>
                         </div>
                     </div>
                 @empty
-                    <div class="mt-4">
-                        <x-account::empty-state
-                            title="{{ __('account.empty.overview_activity.title') }}"
-                            description="{{ __('account.empty.overview_activity.description') }}"
-                        />
-                    </div>
+                    <x-account::empty-state
+                        title="{{ __('account::empty.overview_activity.title') }}"
+                        description="{{ __('account::empty.overview_activity.description') }}"
+                    />
                 @endforelse
             </div>
-        </x-account::account-card>
+        </div>
 
-        {{-- Security Overview (1/3 width) --}}
-        <x-account::account-card>
+        {{-- Security Overview --}}
+        <div class="border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
             <div class="p-4 sm:p-6">
-                <x-account::section-header title="{{ __('account.overview.security_section') }}" description="{{ __('account.overview.security_section_desc') }}" />
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1 h-4 {{ $scoreColor }}"></span>
+                    <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ __('account::overview.security_section') }}
+                    </h2>
+                </div>
 
-                <div class="mt-4 space-y-4">
-                    {{-- Security Score --}}
-                    <x-account::progress-bar
-                        :value="$securityScore"
-                        :max="100"
-                        :tone="$scoreTone"
-                        :label="__('account.overview.security_score')"
-                    />
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 p-3 {{ $scoreBg }} border-l-2 {{ $scoreColor }}">
+                        <span class="flex-shrink-0 w-10 h-10 {{ $scoreBg }} flex items-center justify-center">
+                            <x-account::icon name="shield" class="h-5 w-5 {{ $scoreIcon }}" />
+                        </span>
+                        <div class="flex-1 min-w-0">
+                            <div class="text-lg font-bold text-gray-900 dark:text-white">{{ (int) $securityScore }}%</div>
+                            <div class="text-xs text-gray-500 dark:text-gray-400">{{ __('account::overview.security_score') }}</div>
+                        </div>
+                    </div>
 
-                    <x-account::status-tile :label="__('account.overview.two_factor')" :value="$twoFactorEnabled ? __('account.ui.active') : __('account.ui.inactive')" :tone="$twoFactorEnabled ? 'success' : 'warning'" />
-                    <x-account::status-tile :label="__('account.overview.email')" :value="$emailVerified ? __('account.ui.verified') : __('account.ui.pending')" :tone="$emailVerified ? 'success' : 'warning'" />
-                    <x-account::status-tile :label="__('account.overview.sessions')" :value="(string) $sessionCount" />
+                    <x-account::progress-bar :value="$securityScore" :max="100" :tone="$scoreTone" />
 
-                    <a href="{{ url('/'.trim((string) config('account.panel.path', 'account'), '/').'/security') }}" class="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 transition hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
-                        {{ __('account.overview.manage_security') }}
+                    <x-account::status-tile :label="__('account::overview.two_factor')" :value="$twoFactorEnabled ? __('account::ui.active') : __('account::ui.inactive')" :tone="$twoFactorEnabled ? 'success' : 'warning'" />
+                    <x-account::status-tile :label="__('account::overview.email')" :value="$emailVerified ? __('account::ui.verified') : __('account::ui.pending')" :tone="$emailVerified ? 'success' : 'warning'" />
+                    <x-account::status-tile :label="__('account::overview.sessions')" :value="(string) $sessionCount" />
+
+                    <a href="{{ url('/'.trim((string) config('account.panel.path', 'account'), '/').'/security') }}" class="inline-flex w-full items-center justify-center gap-1.5 border border-gray-300 bg-white px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
+                        {{ __('account::overview.manage_security') }}
                         <x-account::icon name="arrow-right" class="h-3.5 w-3.5" />
                     </a>
                 </div>
             </div>
-        </x-account::account-card>
+        </div>
     </div>
 </div>

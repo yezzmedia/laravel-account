@@ -83,6 +83,8 @@ final class AccountManager
             ];
         }
 
+        $this->mergeExtraNavigationLinks($groups);
+
         foreach ($groups as &$items) {
             usort($items, static fn (array $a, array $b): int => $a['sort'] <=> $b['sort']);
         }
@@ -99,6 +101,26 @@ final class AccountManager
         }
 
         return $sorted;
+    }
+
+    /**
+     * @param  array<string, list<array{key: string, label: string, icon: string, route: string, sort: int}>>  $groups
+     */
+    private function mergeExtraNavigationLinks(array &$groups): void
+    {
+        $extras = (array) config('account.navigation.extras', []);
+
+        foreach ($extras as $groupKey => $items) {
+            foreach ($items as $item) {
+                $groups[$groupKey][] = [
+                    'key' => $item['key'] ?? Str::slug($item['label']),
+                    'label' => $item['label'],
+                    'icon' => $item['icon'] ?? 'grid',
+                    'route' => $item['url'],
+                    'sort' => (int) ($item['sort'] ?? 100),
+                ];
+            }
+        }
     }
 
     public static function initialsFromName(string $name): string

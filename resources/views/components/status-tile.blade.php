@@ -15,7 +15,7 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'rounded-lg border border-gray-100 bg-gray-50 px-3 py-2 dark:border-gray-800 dark:bg-gray-800/50']) }}>
+<div {{ $attributes->merge(['class' => 'border border-gray-100 bg-gray-50 px-3 py-2 dark:border-gray-800 dark:bg-gray-800/50']) }}>
     <div class="text-[0.7rem] font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ $label }}</div>
     <div class="mt-0.5 text-sm font-semibold {{ $valueClass }}">{{ $value }}</div>
     @if ($hint)

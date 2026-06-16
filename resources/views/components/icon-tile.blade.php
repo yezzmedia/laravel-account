@@ -31,7 +31,7 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => "flex shrink-0 items-center justify-center rounded-lg {$colorClasses} {$sizeClasses}"]) }}>
+<div {{ $attributes->merge(['class' => "flex shrink-0 items-center justify-center {$colorClasses} {$sizeClasses}"]) }}>
     @isset($icon)
         <x-account::icon :name="$icon" :class="$iconSize" />
     @else

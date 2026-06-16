@@ -14,6 +14,7 @@ use Filament\Schemas\Schema;
 use Illuminate\Contracts\Auth\Authenticatable;
 use YezzMedia\Account\Support\AccountManager;
 use YezzMedia\Account\Support\NotificationManager;
+use YezzMedia\Account\Support\SecurityManager;
 
 final class NotificationsPage extends AccountPage
 {
@@ -33,9 +34,8 @@ final class NotificationsPage extends AccountPage
 
     public function mount(): void
     {
-        $prefs = app(NotificationManager::class)->preferences(
-            app(AccountManager::class)->currentUser(),
-        );
+        $user = app(AccountManager::class)->currentUser();
+        $prefs = app(NotificationManager::class)->preferences($user);
 
         $this->data = [];
 
@@ -44,6 +44,13 @@ final class NotificationsPage extends AccountPage
                 $this->data[$category.'_'.$channel] = $enabled;
             }
         }
+
+        $securityPrefs = $prefs['security_alerts'] ?? [];
+        $defaults = config('account.security.alerts', []);
+
+        $this->data['security_new_device'] = (bool) ($securityPrefs['new_device_login'] ?? $defaults['new_device_login']['default'] ?? true);
+        $this->data['security_password_change'] = (bool) ($securityPrefs['password_changed'] ?? $defaults['password_changed']['default'] ?? true);
+        $this->data['security_settings_change'] = (bool) ($securityPrefs['settings_changed'] ?? $defaults['settings_changed']['default'] ?? true);
     }
 
     public function form(Schema $schema): Schema
@@ -97,10 +104,16 @@ final class NotificationsPage extends AccountPage
         $user = app(AccountManager::class)->currentUser();
         app(NotificationManager::class)->updatePreferences($user, $this->data ?? []);
 
+        app(SecurityManager::class)->updateAlertPreferences($user, [
+            'new_device_login' => (bool) ($this->data['security_new_device'] ?? true),
+            'password_changed' => (bool) ($this->data['security_password_change'] ?? true),
+            'settings_changed' => (bool) ($this->data['security_settings_change'] ?? true),
+        ]);
+
         Notification::make()
             ->success()
-            ->title('Preferences saved')
-            ->body('Your notification preferences have been updated.')
+            ->title(__('account::notifications.preferences_saved_title'))
+            ->body(__('account::notifications.preferences_saved_body'))
             ->send();
     }
 

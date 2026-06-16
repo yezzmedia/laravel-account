@@ -23,7 +23,7 @@
             <span class="font-medium">{{ $percent }}%</span>
         </div>
     @endif
-    <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700" role="progressbar" aria-valuenow="{{ $value }}" aria-valuemin="0" aria-valuemax="{{ $max }}" aria-label="{{ $label ?? 'Progress' }}">
-        <div class="h-full {{ $barClass }} transition-all duration-300" style="width: {{ $percent }}%"></div>
+    <div class="h-2 w-full bg-gray-200 dark:bg-gray-700" role="progressbar" aria-valuenow="{{ $value }}" aria-valuemin="0" aria-valuemax="{{ $max }}" aria-label="{{ $label ?? 'Progress' }}">
+        <div class="h-full {{ $barClass }} transition-all duration-300 ease-linear" style="width: {{ $percent }}%"></div>
     </div>
 </div>

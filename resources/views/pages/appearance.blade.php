@@ -14,8 +14,8 @@
 
     {{-- Page Header --}}
     <x-account::page-header
-        :title="$pageTitle ?? __('account.pages.appearance.title')"
-        :subtitle="$pageDescription ?? __('account.pages.appearance.description')"
+        :title="$pageTitle ?? __('account::pages.appearance.title')"
+        :subtitle="$pageDescription ?? __('account::pages.appearance.description')"
     >
         <x-slot:icon>
             <x-account::icon name="palette" class="h-5 w-5" />
@@ -23,7 +23,7 @@
         <x-slot:badges>
             <x-account::badge class="bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400">
                 <x-account::icon name="palette" class="mr-1 h-3 w-3" />
-                {{ __('account.appearance.mode', ['theme' => ucfirst($current)]) }}
+                {{ __('account::appearance.mode', ['theme' => ucfirst($current)]) }}
             </x-account::badge>
         </x-slot:badges>
     </x-account::page-header>
@@ -31,14 +31,14 @@
     {{-- Theme Cards --}}
     <x-account::account-card>
         <div class="p-4 sm:p-6">
-            <x-account::section-header title="{{ __('account.appearance.choose_theme') }}" description="{{ __('account.appearance.choose_theme_desc') }}" />
+            <x-account::section-header title="{{ __('account::appearance.choose_theme') }}" description="{{ __('account::appearance.choose_theme_desc') }}" />
 
             <div class="mt-4 grid gap-4 sm:grid-cols-3">
                 @foreach ($themes as $theme)
                     <button type="button"
                         wire:click="selectTheme('{{ $theme['key'] }}')"
                         wire:loading.attr="disabled"
-                        class="group relative flex flex-col items-stretch overflow-hidden rounded-xl border-2 text-left transition focus:outline-none
+                        class="group relative flex flex-col items-stretch border-2 text-left transition focus:outline-none
                             {{ $current === $theme['key'] ? 'border-indigo-500 ring-2 ring-indigo-200 dark:ring-indigo-800' : 'border-gray-200 hover:border-gray-300 dark:border-gray-700 dark:hover:border-gray-600' }}"
                     >
                         <div class="h-24 w-full {{ $themePreview($theme['key']) }} flex items-center justify-center">

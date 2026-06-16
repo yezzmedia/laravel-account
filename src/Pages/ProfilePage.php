@@ -181,8 +181,8 @@ final class ProfilePage extends AccountPage
 
         Notification::make()
             ->success()
-            ->title('Profile updated')
-            ->body('Your personal information has been saved.')
+            ->title(__('account::profile.updated_title'))
+            ->body(__('account::profile.updated_body'))
             ->send();
     }
 

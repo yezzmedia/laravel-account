@@ -143,7 +143,7 @@ final class SecurityPage extends AccountPage
 
     public function save(): void
     {
-        $data = $this->form->getState();
+        $data = $this->data;
         $user = app(AccountManager::class)->currentUser();
 
         if (! empty($data['current_password'])) {
@@ -162,8 +162,19 @@ final class SecurityPage extends AccountPage
 
         Notification::make()
             ->success()
-            ->title('Security settings updated')
-            ->body('Your security preferences have been saved.')
+            ->title(__('account::security.updated_title'))
+            ->body(__('account::security.updated_body'))
+            ->send();
+    }
+
+    public function regenerate(): void
+    {
+        $user = app(AccountManager::class)->currentUser();
+        app(SecurityManager::class)->regenerateRecoveryCodes($user);
+
+        Notification::make()
+            ->success()
+            ->title(__('account::security.codes_generated'))
             ->send();
     }
 

@@ -14,6 +14,6 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => "flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br {$gradient} font-semibold text-white shadow-sm {$sizeClasses}"]) }}>
+<div {{ $attributes->merge(['class' => "flex shrink-0 items-center justify-center bg-gradient-to-br {$gradient} font-semibold text-white {$sizeClasses}"]) }}>
     {{ $name }}
 </div>

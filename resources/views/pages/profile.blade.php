@@ -5,12 +5,18 @@
     $total = (int) ($completion['total'] ?? 0);
     $pct = $total > 0 ? (int) round(($filled / $total) * 100) : 0;
     $emptyFields = $completion['empty_fields'] ?? [];
+
+    $pctColor = $pct === 100 ? 'emerald' : 'amber';
+    $pctColorBar = $pct === 100 ? 'bg-emerald-400' : 'bg-amber-400';
+    $pctColorBg = $pct === 100 ? 'bg-emerald-50 dark:bg-emerald-900/20' : 'bg-amber-50 dark:bg-amber-900/20';
+    $pctColorIcon = $pct === 100 ? 'text-emerald-500' : 'text-amber-500';
+    $pctColorProgress = $pct === 100 ? 'bg-emerald-500' : 'bg-amber-500';
 @endphp
 
 <div class="space-y-6">
     {{-- Profile Hero --}}
     <x-account::page-header
-        :title="$profile['name'] ?: __('account.profile.unnamed')"
+        :title="$profile['name'] ?: __('account::profile.unnamed')"
         :subtitle="$profile['email'] ?: ''"
         color="indigo"
     >
@@ -20,59 +26,206 @@
         <x-slot:badges>
             <x-account::badge :class="! empty($profile['email_verified_at']) ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'">
                 <x-account::icon :name="! empty($profile['email_verified_at']) ? 'check' : 'alert-circle'" class="mr-1 h-3 w-3" />
-                {{ ! empty($profile['email_verified_at']) ? __('account.overview.email_verified') : __('account.overview.email_pending') }}
+                {{ ! empty($profile['email_verified_at']) ? __('account::overview.email_verified') : __('account::overview.email_pending') }}
             </x-account::badge>
             @if (! empty($profile['created_at']))
                 <x-account::badge class="bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300">
                     <x-account::icon name="info" class="mr-1 h-3 w-3" />
-                    {{ __('account.profile.member_since', ['date' => \Carbon\Carbon::parse($profile['created_at'])->isoFormat('MMMM YYYY')]) }}
+                    {{ __('account::profile.member_since', ['date' => \Carbon\Carbon::parse($profile['created_at'])->isoFormat('MMMM YYYY')]) }}
                 </x-account::badge>
             @endif
-        </x-slot:badges>
-
-        <x-slot:meta>
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="flex items-center gap-2">
-                        <x-account::icon name="check" class="{{ $pct === 100 ? 'text-emerald-500' : 'text-amber-500' }} h-4 w-4" />
-                        <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                            {{ __('account.profile.profile_complete', ['pct' => $pct]) }}
-                        </span>
-                    </div>
-                    <div class="h-1.5 w-32 overflow-hidden rounded-full bg-gray-200 dark:bg-gray-700">
-                        <div class="h-full rounded-full transition-all {{ $pct === 100 ? 'bg-emerald-500' : 'bg-amber-500' }}" style="width: {{ $pct }}%"></div>
-                    </div>
-                </div>
-                <span class="text-xs text-gray-500 dark:text-gray-400">
-                    {{ $filled }}/{{ $total }} {{ __('account.profile.fields_filled') }}
-                </span>
-            </div>
-
             @if (count($emptyFields) > 0)
-                <div class="mt-3 flex flex-wrap items-center gap-1.5">
-                    @foreach ($emptyFields as $field)
-                        <x-account::badge class="bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
-                            <x-account::icon name="alert-circle" class="mr-1 h-3 w-3" />
-                            {{ $field['label'] }}
-                        </x-account::badge>
-                    @endforeach
-                </div>
+                @foreach ($emptyFields as $field)
+                    <x-account::badge class="bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400">
+                        <x-account::icon name="alert-circle" class="mr-1 h-3 w-3" />
+                        {{ $field['label'] }}
+                    </x-account::badge>
+                @endforeach
             @endif
-        </x-slot:meta>
+        </x-slot:badges>
     </x-account::page-header>
 
-    {{-- Filament Form --}}
-    {{ $this->form }}
-
-    {{-- Account Meta --}}
-    <x-account::account-card>
+    {{-- Profile Completion --}}
+    <div class="border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
         <div class="p-4 sm:p-6">
-            <x-account::section-header title="{{ __('account.profile.account_section') }}" description="{{ __('account.profile.account_section_desc') }}" />
-
-            <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                <x-account::readonly-field :label="__('account.profile.created')" :value="$profile['created_at'] ? \Carbon\Carbon::parse($profile['created_at'])->format('M j, Y') : null" />
-                <x-account::readonly-field :label="__('account.profile.name')" :value="$profile['name'] ?: null" />
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-1 h-4 {{ $pctColorBar }}"></span>
+                <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    {{ __('account::profile.profile_complete', ['pct' => $pct]) }}
+                </h2>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <span class="flex-shrink-0 w-12 h-12 {{ $pctColorBg }} flex items-center justify-center">
+                        <x-account::icon name="check" class="h-6 w-6 {{ $pctColorIcon }}" />
+                    </span>
+                    <div>
+                        <div class="text-2xl font-bold text-gray-900 dark:text-white">{{ $pct }}%</div>
+                        <div class="text-sm text-gray-500 dark:text-gray-400">
+                            {{ $filled }}/{{ $total }} {{ __('account::profile.fields_filled') }}
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 max-w-xs">
+                    <div class="h-2 w-full bg-gray-200 dark:bg-gray-700">
+                        <div class="h-full {{ $pctColorProgress }} transition-all" style="width: {{ $pct }}%"></div>
+                    </div>
+                </div>
             </div>
         </div>
-    </x-account::account-card>
+    </div>
+
+    {{-- Personal Information Form --}}
+    <div class="border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+        <div class="divide-y divide-gray-200 dark:divide-gray-800">
+
+            {{-- Identity --}}
+            <div class="p-4 sm:p-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1 h-4 bg-indigo-400"></span>
+                    <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ __('account::profile.identity_section') }}
+                    </h2>
+                </div>
+                <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed mb-4">
+                    {{ __('account::profile.identity_section_desc') }}
+                </p>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('account::profile.name') }}</label>
+                        <input type="text" wire:model="data.first_name" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" placeholder="First name" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">&nbsp;</label>
+                        <input type="text" wire:model="data.last_name" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" placeholder="Last name" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Display name</label>
+                        <input type="text" wire:model="data.display_name" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Job title</label>
+                        <input type="text" wire:model="data.job_title" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Company</label>
+                        <input type="text" wire:model="data.company" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                    </div>
+                </div>
+            </div>
+
+            {{-- Details --}}
+            <div class="p-4 sm:p-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1 h-4 bg-gray-300 dark:bg-gray-600"></span>
+                    <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ __('account::profile.details_section') }}
+                    </h2>
+                </div>
+                <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed mb-4">
+                    {{ __('account::profile.details_section_desc') }}
+                </p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Bio</label>
+                        <textarea wire:model="data.bio" rows="3" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"></textarea>
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone</label>
+                            <input type="text" wire:model="data.phone" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Locale</label>
+                            <select wire:model="data.locale" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                                <option value="">—</option>
+                                <option value="en">English</option>
+                                <option value="de">Deutsch</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Address --}}
+            <div class="p-4 sm:p-6">
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="w-1 h-4 bg-gray-300 dark:bg-gray-600"></span>
+                    <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                        {{ __('account::profile.address_section') }}
+                    </h2>
+                </div>
+                <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed mb-4">
+                    {{ __('account::profile.address_section_desc') }}
+                </p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Address line 1</label>
+                        <input type="text" wire:model="data.address_line_1" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Address line 2</label>
+                        <input type="text" wire:model="data.address_line_2" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Postal code</label>
+                            <input type="text" wire:model="data.postal_code" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">City</label>
+                            <input type="text" wire:model="data.city" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">State/Region</label>
+                            <input type="text" wire:model="data.state" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Country</label>
+                            <select wire:model="data.country_code" class="mt-1 block w-full border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white">
+                                <option value="">—</option>
+                                <option value="DE">Germany</option>
+                                <option value="AT">Austria</option>
+                                <option value="CH">Switzerland</option>
+                                <option value="US">United States</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Save --}}
+            <div class="p-4 sm:p-6">
+                <button type="button"
+                    wire:click="save"
+                    wire:loading.attr="disabled"
+                    class="px-4 py-2 bg-white dark:bg-gray-800 border border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300 text-sm font-medium hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    {{ __('account::profile.save') }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    {{-- Account Meta --}}
+    <div class="border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+        <div class="p-4 sm:p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-1 h-4 bg-gray-300 dark:bg-gray-600"></span>
+                <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    {{ __('account::profile.account_section') }}
+                </h2>
+            </div>
+            <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed mb-4">
+                {{ __('account::profile.account_section_desc') }}
+            </p>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+                <x-account::readonly-field :label="__('account::profile.created')" :value="$profile['created_at'] ? \Carbon\Carbon::parse($profile['created_at'])->format('M j, Y') : null" />
+                <x-account::readonly-field :label="__('account::profile.name')" :value="$profile['name'] ?: null" />
+            </div>
+        </div>
+    </div>
 </div>

@@ -72,17 +72,35 @@ final class PrivacyPage extends AccountPage
             ]);
     }
 
+    public function requestExport(): void
+    {
+        $user = app(AccountManager::class)->currentUser();
+        $result = app(PrivacyManager::class)->requestDataExport($user);
+
+        if ($result !== null && ($result['status'] ?? '') === 'completed') {
+            Notification::make()
+                ->success()
+                ->title(__('account::privacy.export_ready_title'))
+                ->body(__('account::privacy.export_ready_body'))
+                ->send();
+        } else {
+            Notification::make()
+                ->success()
+                ->title(__('account::privacy.export_started_title'))
+                ->body(__('account::privacy.export_started_body'))
+                ->send();
+        }
+    }
+
     public function requestDeletion(): void
     {
         $user = app(AccountManager::class)->currentUser();
         app(PrivacyManager::class)->requestAccountDeletion($user);
 
-        $this->data['password'] = null;
-
         Notification::make()
             ->warning()
-            ->title('Account deletion requested')
-            ->body('Your request has been submitted. You will receive further instructions.')
+            ->title(__('account::privacy.deletion_requested_title'))
+            ->body(__('account::privacy.deletion_requested_body'))
             ->send();
     }
 

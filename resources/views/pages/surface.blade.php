@@ -93,7 +93,7 @@
                                         @click="collapsed = !collapsed; localStorage.setItem('nav_{{ $groupKey }}', collapsed ? '1' : '0')"
                                         x-show="sidebarOpen"
                                         x-cloak:important
-                                        class="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 transition hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+                                        class="flex w-full items-center gap-2 px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 transition hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                                     >
                                         <span x-show="!collapsed"><x-account::icon name="chevron-down" class="h-3 w-3 transition" /></span>
                                         <span x-show="collapsed" x-cloak><x-account::icon name="chevron-right" class="h-3 w-3 transition" /></span>
@@ -108,7 +108,7 @@
                                                 <a
                                                     href="{{ $item['route'] }}"
                                                     @class([
-                                                        'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-all duration-150',
+                                                         'group relative flex items-center gap-3 px-2.5 py-2 text-sm font-medium transition-all duration-150',
                                                         'bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 shadow-sm dark:from-blue-950/50 dark:to-indigo-950/50 dark:text-blue-300' => $isActive,
                                                         'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800' => ! $isActive,
                                                     ])
@@ -116,7 +116,7 @@
                                                     title="{{ $item['label'] }}"
                                                 >
                                                     @if ($isActive)
-                                                        <span class="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r-full bg-blue-500" x-show="sidebarOpen" x-cloak:important></span>
+                                                        <span class="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 bg-blue-500" x-show="sidebarOpen" x-cloak:important></span>
                                                     @endif
                                                     <x-account::icon
                                                         :name="$item['icon']"
@@ -144,7 +144,7 @@
                     <div class="border-t border-gray-200/80 px-3 dark:border-gray-800/80">
                         <a
                             href="{{ $sidebarUrl }}"
-                            class="flex items-center gap-2 rounded-lg px-2.5 text-xs font-medium text-gray-500 transition hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+                            class="flex items-center gap-2 px-2.5 text-xs font-medium text-gray-500 transition hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-200"
                             style="padding-top: 12px; padding-bottom: 12px;"
                             x-bind:class="sidebarOpen ? 'justify-start' : 'justify-center'"
                             x-show="sidebarOpen"
@@ -152,9 +152,9 @@
                         >
                             <x-account::icon name="arrow-right" class="h-3.5 w-3.5" />
                             @if ($hasDashboard && str_starts_with(request()->path(), 'account'))
-                                {{ __('account.ui.back_to_hub') }}
+                                {{ __('account::ui.back_to_hub') }}
                             @else
-                                {{ __('account.ui.dashboard') }}
+                                {{ __('account::ui.dashboard') }}
                             @endif
                         </a>
                     </div>
@@ -174,12 +174,12 @@
                 >
                     <div class="flex h-16 items-center justify-between border-b border-gray-200 px-4 dark:border-gray-800">
                 <a href="{{ '/'.trim((string) config('account.panel.path', 'account'), '/') }}" class="flex items-center gap-2.5">
-                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600">
+                            <div class="flex h-8 w-8 items-center justify-center bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600">
                                 <x-account::icon name="user" class="h-4 w-4 text-white" />
                             </div>
-                            <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('account.account.brand') }}</span>
+                            <span class="text-sm font-semibold text-gray-900 dark:text-white">{{ __('account::account.brand') }}</span>
                         </a>
-                        <button type="button" @click="mobileMenuOpen = false" aria-label="{{ __('account.ui.close_menu') }}" class="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <button type="button" @click="mobileMenuOpen = false" aria-label="{{ __('account::ui.close_menu') }}" class="p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800">
                             <x-account::icon name="x" class="h-5 w-5" />
                         </button>
                     </div>
@@ -189,7 +189,7 @@
                                 <div x-data="{ collapsed: localStorage.getItem('nav_mobile_{{ $groupKey }}') === '1' }">
                                     <button
                                         @click="collapsed = !collapsed; localStorage.setItem('nav_mobile_{{ $groupKey }}', collapsed ? '1' : '0')"
-                                        class="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 transition hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+                                        class="flex w-full items-center gap-2 px-2.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-gray-400 transition hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                                     >
                                         <span x-show="!collapsed"><x-account::icon name="chevron-down" class="h-3 w-3 transition" /></span>
                                         <span x-show="collapsed" x-cloak><x-account::icon name="chevron-right" class="h-3 w-3 transition" /></span>
@@ -202,7 +202,7 @@
                                                     href="{{ $item['route'] }}"
                                                     @click="mobileMenuOpen = false"
                                                     @class([
-                                                        'flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors',
+                                                         'flex items-center gap-3 px-2.5 py-2 text-sm font-medium transition-colors',
                                                         'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300' => url()->current() === url($item['route']),
                                                         'text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800' => url()->current() !== url($item['route']),
                                                     ])
