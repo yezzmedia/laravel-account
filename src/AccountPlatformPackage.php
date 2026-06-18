@@ -70,7 +70,6 @@ final class AccountPlatformPackage implements DefinesAuditEvents, DefinesInstall
             new FeatureDefinition('account.connected_accounts', 'yezzmedia/laravel-account', 'Connected Accounts page', 'Provides social and OAuth account linking.'),
             new FeatureDefinition('account.api_tokens', 'yezzmedia/laravel-account', 'API Tokens page', 'Provides personal access token management.'),
             new FeatureDefinition('account.appearance', 'yezzmedia/laravel-account', 'Appearance page', 'Provides theme, density, accent color, and font size settings.'),
-            new FeatureDefinition('account.support', 'yezzmedia/laravel-account', 'Support page', 'Provides diagnostic info, shortcuts, and quick links.'),
         ];
     }
 

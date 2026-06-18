@@ -14,6 +14,8 @@ final class OverviewManager
         private readonly DeviceManager $devices,
         private readonly ActivityManager $activity,
         private readonly ProfileManager $profileManager,
+        private readonly ConnectedAccountManager $connectedAccount,
+        private readonly NotificationManager $notification,
     ) {}
 
     /**
@@ -28,6 +30,8 @@ final class OverviewManager
         $deviceData = $this->devices->pageData($user);
         $activityData = $this->activity->pageData($user);
         $profileData = $this->profileManager->pageData($user);
+        $connectedData = $this->connectedAccount->pageData($user);
+        $notificationData = $this->notification->pageData($user);
 
         return [
             'profile' => $profile,
@@ -36,6 +40,8 @@ final class OverviewManager
             'activity' => $activityData,
             'stats' => $this->buildStats($securityData, $deviceData, $activityData),
             'profileCompletion' => $profileData['completion'] ?? ['filled' => 0, 'total' => 0],
+            'connectedCount' => count($connectedData['accounts'] ?? []),
+            'unreadCount' => (int) ($notificationData['unreadCount'] ?? 0),
         ];
     }
 

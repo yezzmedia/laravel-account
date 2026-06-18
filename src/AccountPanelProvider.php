@@ -26,7 +26,7 @@ use YezzMedia\Account\Pages\OverviewPage;
 use YezzMedia\Account\Pages\PrivacyPage;
 use YezzMedia\Account\Pages\ProfilePage;
 use YezzMedia\Account\Pages\SecurityPage;
-use YezzMedia\Account\Pages\SupportPage;
+use YezzMedia\UserSupport\Filament\UserSupportAccountPlugin;
 
 final class AccountPanelProvider extends PanelProvider
 {
@@ -49,8 +49,8 @@ final class AccountPanelProvider extends PanelProvider
                 ConnectedAccountsPage::class,
                 ApiTokensPage::class,
                 AppearancePage::class,
-                SupportPage::class,
             ])
+            ->when(class_exists(UserSupportAccountPlugin::class), fn ($p) => $p->plugin(UserSupportAccountPlugin::make()))
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,

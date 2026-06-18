@@ -21,7 +21,7 @@
         color="indigo"
     >
         <x-slot:icon>
-            <x-account::avatar :name="$profile['initials'] ?? '?'" size="lg" gradient="from-indigo-500 to-purple-600" />
+            <x-account::avatar :name="$profile['initials'] ?? '?'" size="lg" gradient="from-indigo-500 to-purple-600" :src="$profile['avatar_url'] ?? null" />
         </x-slot:icon>
         <x-slot:badges>
             <x-account::badge :class="! empty($profile['email_verified_at']) ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400' : 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'">
@@ -70,6 +70,45 @@
                     <div class="h-2 w-full bg-gray-200 dark:bg-gray-700">
                         <div class="h-full {{ $pctColorProgress }} transition-all" style="width: {{ $pct }}%"></div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Profile Photo --}}
+    <div class="border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-900">
+        <div class="p-4 sm:p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-1 h-4 bg-indigo-400"></span>
+                <h2 class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    Profile Photo
+                </h2>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="flex-shrink-0">
+                    <x-account::avatar :name="$profile['initials'] ?? '?'" size="xl" gradient="from-indigo-500 to-purple-600" :src="$profile['avatar_url'] ?? null" />
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-xs text-gray-400 dark:text-gray-500 leading-relaxed mb-3">
+                        Upload a new profile photo. JPG or PNG up to 2 MB.
+                    </p>
+                    <div class="flex items-center gap-2">
+                        <input type="file"
+                            wire:model="avatarUpload"
+                            accept="image/jpeg,image/png"
+                            class="text-xs text-gray-500 dark:text-gray-400 file:border file:border-gray-300 file:bg-white file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-gray-700 hover:file:bg-gray-50 dark:file:border-gray-600 dark:file:bg-gray-800 dark:file:text-gray-300 dark:hover:file:bg-gray-700"
+                        />
+                        @if ($avatarUpload)
+                            <button type="button"
+                                wire:click="updateAvatar"
+                                wire:loading.attr="disabled"
+                                class="border border-indigo-300 bg-white px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-50 dark:border-indigo-700 dark:bg-gray-800 dark:text-indigo-300 dark:hover:bg-indigo-900/20 disabled:opacity-50 disabled:cursor-not-allowed">
+                                Upload
+                            </button>
+                        @endif
+                    </div>
+                    <div wire:loading wire:target="avatarUpload" class="mt-2 text-xs text-gray-400 dark:text-gray-500">Uploading...</div>
+                    @error('avatarUpload') <p class="mt-1 text-xs text-rose-500">{{ $message }}</p> @enderror
                 </div>
             </div>
         </div>

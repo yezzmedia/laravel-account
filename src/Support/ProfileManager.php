@@ -29,6 +29,7 @@ final class ProfileManager
             'name' => $user->name ?? '',
             'email' => $user->email ?? '',
             'initials' => AccountManager::initialsFromName((string) ($user->name ?? '')),
+            'avatar_url' => data_get($user, 'avatar_url'),
             'email_verified_at' => data_get($user, 'email_verified_at'),
             'created_at' => data_get($user, 'created_at'),
             'sections' => [
@@ -102,7 +103,7 @@ final class ProfileManager
             'first_name', 'last_name', 'display_name', 'company',
             'phone', 'locale', 'timezone', 'bio',
             'address_line_1', 'address_line_2', 'postal_code', 'city', 'state',
-            'country_code',
+            'country_code', 'avatar_url',
         ];
 
         $mapped = Arr::only($data, $fillable);

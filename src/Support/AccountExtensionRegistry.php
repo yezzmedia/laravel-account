@@ -12,6 +12,9 @@ final class AccountExtensionRegistry
     /** @var array<int, class-string<AccountPage>> */
     private array $pageClasses = [];
 
+    /** @var array<string, list<array{key: string, label: string, icon: string, url: string, sort: int}>> */
+    private array $externalLinks = [];
+
     private bool $sealed = false;
 
     /**
@@ -34,6 +37,32 @@ final class AccountExtensionRegistry
     public function all(): array
     {
         return $this->pageClasses;
+    }
+
+    public function addExternalLink(
+        string $group,
+        string $label,
+        string $url,
+        string $icon = 'grid',
+        int $sort = 100,
+    ): void {
+        $this->ensureNotSealed();
+
+        $this->externalLinks[$group][] = [
+            'key' => $label, // used as key for sorting and identification
+            'label' => $label,
+            'icon' => $icon,
+            'url' => $url,
+            'sort' => $sort,
+        ];
+    }
+
+    /**
+     * @return array<string, list<array{key: string, label: string, icon: string, url: string, sort: int}>>
+     */
+    public function getExternalLinks(): array
+    {
+        return $this->externalLinks;
     }
 
     public function seal(): void

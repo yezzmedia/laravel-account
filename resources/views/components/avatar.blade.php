@@ -2,6 +2,7 @@
     'name' => '?',
     'size' => 'md',
     'gradient' => 'from-blue-500 via-indigo-500 to-purple-600',
+    'src' => null,
 ])
 
 @php
@@ -14,6 +15,10 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => "flex shrink-0 items-center justify-center bg-gradient-to-br {$gradient} font-semibold text-white {$sizeClasses}"]) }}>
-    {{ $name }}
+<div {{ $attributes->merge(['class' => "flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br {$gradient} font-semibold text-white {$sizeClasses}"]) }}>
+    @if ($src)
+        <img src="{{ $src }}" alt="" class="h-full w-full object-cover" />
+    @else
+        {{ $name }}
+    @endif
 </div>

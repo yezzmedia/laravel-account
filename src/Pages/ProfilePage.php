@@ -15,11 +15,17 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
+use Livewire\WithFileUploads;
 use YezzMedia\Account\Support\AccountManager;
 use YezzMedia\Account\Support\ProfileManager;
 
 final class ProfilePage extends AccountPage
 {
+    use WithFileUploads;
+
     protected static ?string $slug = 'profile';
 
     protected string $view = 'account::pages.profile';
@@ -33,6 +39,8 @@ final class ProfilePage extends AccountPage
     protected static ?int $navigationSort = 2;
 
     public ?array $data = [];
+
+    public $avatarUpload = null;
 
     public function mount(): void
     {
@@ -167,6 +175,45 @@ final class ProfilePage extends AccountPage
                         ]),
                     ]),
             ]);
+    }
+
+    public function updateAvatar(): void
+    {
+        $this->validate([
+            'avatarUpload' => ['image', 'max:2048'],
+        ]);
+
+        $user = app(AccountManager::class)->currentUser();
+
+        if ($user === null) {
+            return;
+        }
+
+        $manager = new ImageManager(new Driver);
+
+        $image = $manager->read($this->avatarUpload->getRealPath())
+            ->cover(400, 400)
+            ->toJpeg(85);
+
+        $filename = 'avatars/'.md5(uniqid((string) $user->getAuthIdentifier(), true)).'.jpg';
+        Storage::disk('public')->put($filename, $image);
+        $url = Storage::disk('public')->url($filename);
+
+        app(ProfileManager::class)->update($user, ['avatar_url' => $url]);
+
+        if ($user instanceof Model) {
+            $user->refresh();
+        }
+
+        $this->avatarUpload = null;
+
+        Notification::make()
+            ->success()
+            ->title('Photo updated')
+            ->body('Your profile photo has been changed.')
+            ->send();
+
+        $this->js('setTimeout(() => window.location.reload(), 800)');
     }
 
     public function save(): void

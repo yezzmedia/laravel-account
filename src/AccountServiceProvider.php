@@ -27,7 +27,6 @@ use YezzMedia\Account\Support\OverviewManager;
 use YezzMedia\Account\Support\PrivacyManager;
 use YezzMedia\Account\Support\ProfileManager;
 use YezzMedia\Account\Support\SecurityManager;
-use YezzMedia\Account\Support\SupportManager;
 use YezzMedia\Dashboard\Navigation\DashboardUserMenuItem;
 use YezzMedia\Dashboard\Navigation\DashboardUserMenuRegistry;
 use YezzMedia\Foundation\Support\PlatformPackageRegistrar;
@@ -83,6 +82,8 @@ class AccountServiceProvider extends PackageServiceProvider
             devices: $app->make(DeviceManager::class),
             activity: $app->make(ActivityManager::class),
             profileManager: $app->make(ProfileManager::class),
+            connectedAccount: $app->make(ConnectedAccountManager::class),
+            notification: $app->make(NotificationManager::class),
         ));
         $this->app->singleton(PrivacyManager::class, fn ($app) => new PrivacyManager(
             account: $app->make(AccountManager::class),
@@ -91,9 +92,6 @@ class AccountServiceProvider extends PackageServiceProvider
             account: $app->make(AccountManager::class),
         ));
         $this->app->singleton(SecurityManager::class, fn ($app) => new SecurityManager(
-            account: $app->make(AccountManager::class),
-        ));
-        $this->app->singleton(SupportManager::class, fn ($app) => new SupportManager(
             account: $app->make(AccountManager::class),
         ));
 
@@ -126,6 +124,10 @@ class AccountServiceProvider extends PackageServiceProvider
         $this->app->make(PlatformPackageRegistrar::class)->register(new AccountPlatformPackage);
 
         $this->registerActivityLoggers();
+
+        $this->app->booted(function (): void {
+            $this->app->make(AccountExtensionRegistry::class)->seal();
+        });
     }
 
     private function registerActivityLoggers(): void

@@ -36,7 +36,7 @@ final class AccountManager
             'name' => $name,
             'email' => $email,
             'initials' => self::initialsFromName($name),
-            'avatar_url' => null,
+            'avatar_url' => data_get($user, 'avatar_url'),
             'joined_at' => $createdAt,
             'joined_at_human' => $createdAt ? Carbon::parse($createdAt)->isoFormat('MMMM YYYY') : null,
             'email_verified' => $emailVerifiedAt !== null,
@@ -108,16 +108,17 @@ final class AccountManager
      */
     private function mergeExtraNavigationLinks(array &$groups): void
     {
-        $extras = (array) config('account.navigation.extras', []);
+        $registry = app(AccountExtensionRegistry::class);
+        $extras = $registry->getExternalLinks();
 
         foreach ($extras as $groupKey => $items) {
             foreach ($items as $item) {
                 $groups[$groupKey][] = [
-                    'key' => $item['key'] ?? Str::slug($item['label']),
+                    'key' => Str::slug($item['label']),
                     'label' => $item['label'],
-                    'icon' => $item['icon'] ?? 'grid',
+                    'icon' => $item['icon'],
                     'route' => $item['url'],
-                    'sort' => (int) ($item['sort'] ?? 100),
+                    'sort' => $item['sort'],
                 ];
             }
         }
