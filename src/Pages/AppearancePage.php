@@ -44,13 +44,13 @@ final class AppearancePage extends AccountPage
 
         $this->data['theme'] = $theme;
 
-        $storageJs = match ($theme) {
-            'dark' => "localStorage.setItem('theme','dark')",
-            'light' => "localStorage.setItem('theme','light')",
-            default => "localStorage.removeItem('theme')",
+        $themeJs = match ($theme) {
+            'dark' => "localStorage.setItem('theme','dark'); document.documentElement.classList.add('dark')",
+            'light' => "localStorage.setItem('theme','light'); document.documentElement.classList.remove('dark')",
+            default => "localStorage.removeItem('theme'); document.documentElement.classList.remove('dark')",
         };
 
-        $this->js($storageJs);
+        $this->js($themeJs);
 
         Notification::make()
             ->success()
