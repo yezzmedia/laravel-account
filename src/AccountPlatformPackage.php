@@ -9,6 +9,7 @@ use YezzMedia\Account\Doctor\AccountSchemaReadyCheck;
 use YezzMedia\Account\Doctor\AccountViewsPublishedCheck;
 use YezzMedia\Account\Install\EnsureAccountSchemaReadyInstallStep;
 use YezzMedia\Account\Install\PublishAccountConfigInstallStep;
+use YezzMedia\Account\Install\PublishAccountMigrationsInstallStep;
 use YezzMedia\Account\Install\PublishAccountViewsInstallStep;
 use YezzMedia\Foundation\Contracts\DefinesAuditEvents;
 use YezzMedia\Foundation\Contracts\DefinesInstallSteps;
@@ -145,6 +146,7 @@ final class AccountPlatformPackage implements DefinesAuditEvents, DefinesInstall
         return [
             app(PublishAccountConfigInstallStep::class),
             app(PublishAccountViewsInstallStep::class),
+            app(PublishAccountMigrationsInstallStep::class),
             app(EnsureAccountSchemaReadyInstallStep::class),
         ];
     }
