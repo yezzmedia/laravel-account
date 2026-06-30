@@ -39,10 +39,12 @@ return new class extends Migration
                     continue;
                 }
 
-                [$type, $length] = explode(':', $definition);
-                $columnDef = $type === 'text' || $type === 'char'
-                    ? $table->{$type}($column)
-                    : $table->{$type}($column, (int) $length);
+                $parts = explode(':', $definition);
+                $type = $parts[0];
+                $hasLength = isset($parts[1]);
+                $columnDef = $hasLength
+                    ? $table->{$type}($column, (int) $parts[1])
+                    : $table->{$type}($column);
                 $columnDef->nullable();
             }
         });

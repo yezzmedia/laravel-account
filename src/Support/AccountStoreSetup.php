@@ -24,6 +24,47 @@ class AccountStoreSetup
         return File::exists(config_path('account.php'));
     }
 
+    public function migrationsPublished(): bool
+    {
+        $migrations = [
+            '0001_add_account_user_columns_to_users_table',
+            '0002_add_appearance_preferences_to_users_table',
+            '0003_create_user_notification_preferences_table',
+            '0004_create_connected_accounts_table',
+            '0005_create_personal_access_tokens_table',
+            '0006_create_notifications_table',
+            '0007_create_data_exports_table',
+        ];
+
+        foreach ($migrations as $migration) {
+            foreach (File::glob(database_path('migrations').DIRECTORY_SEPARATOR.'*_'.$migration.'.php') as $path) {
+                continue 2;
+            }
+
+            return false;
+        }
+
+        return true;
+    }
+
+    public function publishMigrations(bool $force = false): void
+    {
+        if ($this->migrationsPublished() && ! $force) {
+            return;
+        }
+
+        $arguments = [
+            '--provider' => AccountServiceProvider::class,
+            '--tag' => 'account-migrations',
+        ];
+
+        if ($force) {
+            $arguments['--force'] = true;
+        }
+
+        Artisan::call('vendor:publish', $arguments);
+    }
+
     public function publishConfig(bool $force = false): void
     {
         if ($this->configPublished() && ! $force) {
@@ -32,7 +73,7 @@ class AccountStoreSetup
 
         $arguments = [
             '--provider' => AccountServiceProvider::class,
-            '--tag' => 'laravel-account-config',
+            '--tag' => 'account-config',
         ];
 
         if ($force) {
@@ -44,7 +85,7 @@ class AccountStoreSetup
 
     public function viewsPublished(): bool
     {
-        return File::isDirectory(resource_path('views/vendor/laravel-account'));
+        return File::isDirectory(resource_path('views/vendor/account'));
     }
 
     public function publishViews(bool $force = false): void
@@ -55,7 +96,7 @@ class AccountStoreSetup
 
         $arguments = [
             '--provider' => AccountServiceProvider::class,
-            '--tag' => 'laravel-account-views',
+            '--tag' => 'account-views',
         ];
 
         if ($force) {
@@ -78,29 +119,11 @@ class AccountStoreSetup
 
     public function migrateAccountStore(): void
     {
-        $path = $this->resolveMigrationPath();
-
-        if ($path === null) {
-            return;
-        }
-
         Artisan::call('migrate', [
             '--force' => true,
-            '--path' => $path,
         ]);
 
         $this->requiredResourceStates = null;
-    }
-
-    private function resolveMigrationPath(): ?string
-    {
-        $package = realpath(__DIR__.'/../../database/migrations');
-
-        if ($package === false) {
-            return null;
-        }
-
-        return $package;
     }
 
     /**
