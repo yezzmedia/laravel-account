@@ -37,10 +37,6 @@ it('reflects Sanctum availability through the can_create flag', function (): voi
 });
 
 it('returns tokens with the expected shape when user has Sanctum tokens', function (): void {
-    if (! trait_exists(HasApiTokens::class)) {
-        $this->markTestSkipped('Sanctum is not installed in this test environment.');
-    }
-
     $user = TestUser::create([
         'name' => 'Token Owner',
         'email' => 'token-owner@example.com',
@@ -73,10 +69,6 @@ it('returns tokens with the expected shape when user has Sanctum tokens', functi
 });
 
 it('returns tokens ordered by newest first', function (): void {
-    if (! trait_exists(HasApiTokens::class)) {
-        $this->markTestSkipped('Sanctum is not installed in this test environment.');
-    }
-
     $user = TestUser::create([
         'name' => 'Ordered Owner',
         'email' => 'ordered-owner@example.com',
@@ -111,10 +103,6 @@ it('returns silently on createToken for null user', function (): void {
 });
 
 it('creates a token and returns it with plain_text', function (): void {
-    if (! trait_exists(HasApiTokens::class)) {
-        $this->markTestSkipped('Sanctum is not installed in this test environment.');
-    }
-
     $user = TestUser::create([
         'name' => 'Token Creator',
         'email' => 'creator@example.com',
@@ -135,9 +123,6 @@ it('creates a token and returns it with plain_text', function (): void {
 });
 
 it('creates a token with full access by default', function (): void {
-    if (! trait_exists(HasApiTokens::class)) {
-        $this->markTestSkipped('Sanctum is not installed in this test environment.');
-    }
 
     $user = TestUser::create([
         'name' => 'Full Access Creator',
@@ -157,9 +142,6 @@ it('returns silently on revokeToken for null user', function (): void {
 });
 
 it('revokes a token and removes it from the database', function (): void {
-    if (! trait_exists(HasApiTokens::class)) {
-        $this->markTestSkipped('Sanctum is not installed in this test environment.');
-    }
 
     $user = TestUser::create([
         'name' => 'Revoker',
@@ -181,9 +163,6 @@ it('revokes a token and removes it from the database', function (): void {
 });
 
 it('handles revoking a non-existent token gracefully', function (): void {
-    if (! trait_exists(HasApiTokens::class)) {
-        $this->markTestSkipped('Sanctum is not installed in this test environment.');
-    }
 
     $user = TestUser::create([
         'name' => 'Ghost Revoker',

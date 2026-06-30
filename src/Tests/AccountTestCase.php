@@ -30,6 +30,18 @@ abstract class AccountTestCase extends FoundationTestCase
     {
         $this->ensureUsersTableExists();
         $this->loadMigrationsFrom(__DIR__.'/../../database/migrations');
+        $this->loadSanctumMigrations();
+    }
+
+    private function loadSanctumMigrations(): void
+    {
+        $vendor = method_exists($this, 'getBasePath')
+            ? $this->getBasePath().'/vendor/laravel/sanctum/database/migrations'
+            : base_path('vendor/laravel/sanctum/database/migrations');
+
+        if (is_dir($vendor)) {
+            $this->loadMigrationsFrom($vendor);
+        }
     }
 
     protected function getPackageProviders($app): array
