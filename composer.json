@@ -1,6 +1,6 @@
 {
     "name": "yezzmedia/laravel-account",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Modern account dashboard for the Yezz Media Laravel website platform. Linear-Style design with collapsible sidebar, dark mode, and 11 full-featured pages.",
     "type": "library",
     "license": "MIT",
