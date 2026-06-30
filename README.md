@@ -1,7 +1,26 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yezzmedia/.github/main/profile/yezzmedia-dark.svg">
+    <img src="https://raw.githubusercontent.com/yezzmedia/.github/main/profile/yezzmedia-light.svg" alt="Yezz Media" height="40">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://packagist.org/packages/yezzmedia/laravel-account"><img src="https://img.shields.io/packagist/v/yezzmedia/laravel-account?style=flat-square" alt="Latest Version"></a>
+  <a href="https://packagist.org/packages/yezzmedia/laravel-account"><img src="https://img.shields.io/packagist/php-v/yezzmedia/laravel-account?style=flat-square" alt="PHP Version"></a>
+  <a href="https://packagist.org/packages/yezzmedia/laravel-account"><img src="https://img.shields.io/packagist/l/yezzmedia/laravel-account?style=flat-square" alt="License"></a>
+</p>
+
+---
+
 # Laravel Account
 
 `yezzmedia/laravel-account` is the modern account dashboard for the Yezz Media Laravel website platform.
 It provides a fully styled, dark-mode aware, mobile-friendly self-service surface with 11 Filament v5 pages, persistent account preferences, and foundation-aligned runtime integration.
+
+## Version
+
+Current release: `0.2.0`
 
 ## Requirements
 

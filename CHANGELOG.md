@@ -54,6 +54,12 @@ The format is based on Keep a Changelog and this package follows Semantic Versio
 - `AccountPage::contentView()` abstract method and its 11 concrete implementations
 - `AccountTestCase` import of `AccountPanelProvider` (the provider is registered through `AccountServiceProvider`)
 
+## [0.2.0] - 2026-06-30
+
+### Changed
+
+- Bumped minimum `yezzmedia/laravel-foundation` dependency to `^0.2`
+
 ## [0.1.0] - 2026-06-03
 
 ### Added
